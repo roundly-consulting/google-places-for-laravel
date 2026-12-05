@@ -52,6 +52,9 @@ final class Places implements PlacesClient
     /**
      * The waypoint the Routes probe asks about: (0, 0) — any answer proves the API is on.
      */
+    /** The most redirects a photo download follows (Guzzle's default). */
+    private const int MAX_REDIRECTS = 5;
+
     private const array NULL_ISLAND = ['waypoint' => ['location' => ['latLng' => ['latitude' => 0, 'longitude' => 0]]]];
 
     /**
@@ -124,7 +127,7 @@ final class Places implements PlacesClient
             'key' => $this->key(),
         ]);
 
-        return $this->host('places').'/'.ltrim($name, '/').'/media?'.$query;
+        return $this->host('places').'/'.self::resourcePath($name).'/media?'.$query;
     }
 
     public function details(DetailsQuery|string $query): ?Place
@@ -138,7 +141,7 @@ final class Places implements PlacesClient
                 $mask = $query->fieldMask() ?? Config::requireString('google-places.field_masks.details');
 
                 $response = $this->send('details', fn (): Response => $this->placesClient($mask)
-                    ->get('/places/'.$query->place, $query->toRequest()));
+                    ->get('/places/'.rawurlencode(self::segment($query->place)), $query->toRequest()));
 
                 if ($response->successful()) {
                     $this->received('details', $response);
@@ -379,12 +382,27 @@ final class Places implements PlacesClient
      */
     private function media(string $endpoint, string $name, int $maxWidth, int $maxHeight, array $extra = []): Response
     {
+        $path = '/'.self::resourcePath($name).'/media';
+
         $response = $this->send($endpoint, fn (): Response => $this->baseClient($this->host('places'))
             ->withHeaders(['X-Goog-Api-Key' => $this->key()])
-            ->get('/'.ltrim($name, '/').'/media', array_merge([
+            ->get($path, array_merge([
                 'maxWidthPx' => (string) $maxWidth,
                 'maxHeightPx' => (string) $maxHeight,
             ], $extra)));
+
+        // Google answers the media endpoint with a redirect to the image host. Redirects are
+        // never followed automatically (the key header would travel with them), so the image
+        // is fetched here, without the key.
+        for ($hops = 0; $hops < self::MAX_REDIRECTS && $response->redirect(); $hops++) {
+            $location = $response->header('Location');
+
+            if (! str_starts_with($location, 'https://') && ! str_starts_with($location, 'http://')) {
+                break;
+            }
+
+            $response = $this->send($endpoint, fn (): Response => $this->baseClient('')->get($location));
+        }
 
         if (! $response->successful()) {
             throw $this->failed($endpoint, $response);
@@ -431,6 +449,7 @@ final class Places implements PlacesClient
     private function probeClient(string $service): PendingRequest
     {
         return Http::baseUrl($this->host($service))
+            ->withoutRedirecting()
             ->timeout(self::timeout())
             ->connectTimeout(self::connectTimeout());
     }
@@ -570,6 +589,7 @@ final class Places implements PlacesClient
     private function baseClient(string $baseUrl): PendingRequest
     {
         return Http::baseUrl($baseUrl)
+            ->withoutRedirecting()
             ->timeout(self::timeout())
             ->connectTimeout(self::connectTimeout())
             ->retry(
@@ -603,6 +623,34 @@ final class Places implements PlacesClient
      *
      * @param  Closure(): Response  $request
      */
+    /**
+     * A resource name (`places/{id}/photos/{ref}`) as a URL path. A `.` or `..` segment
+     * (raw or percent-encoded) is refused: the URL parser would collapse it and send the
+     * keyed request to another path on the Google host.
+     */
+    private static function resourcePath(string $name): string
+    {
+        $path = trim($name, '/');
+
+        foreach (explode('/', $path) as $segment) {
+            self::segment($segment);
+        }
+
+        return $path;
+    }
+
+    /**
+     * One path segment, refused when it is `.` or `..` (raw or percent-encoded).
+     */
+    private static function segment(string $segment): string
+    {
+        if (in_array(rawurldecode($segment), ['.', '..'], true)) {
+            throw new InvalidArgumentException("The Google resource name [{$segment}] may not be a '.' or '..' path segment.");
+        }
+
+        return $segment;
+    }
+
     private function send(string $endpoint, Closure $request): Response
     {
         $this->startedAt = microtime(true);

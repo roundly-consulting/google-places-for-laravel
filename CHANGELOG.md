@@ -6,6 +6,12 @@ All notable changes to `google-places-for-laravel` are documented in this file. 
 
 ## Unreleased
 
+### Fixed
+
+- `ValidPlaceId` no longer accepts a value with one trailing newline.
+- Redirects are no longer followed automatically, so the API key header never reaches another host; `photoContents()` follows Google's image redirect itself, without the key.
+- `details()` percent-encodes the place id, and a `.` or `..` place id or photo-name segment is refused with an `InvalidArgumentException` instead of reaching another path on the Google host.
+
 ## 2.0.0 - 2026-11-07
 
 ### Changed

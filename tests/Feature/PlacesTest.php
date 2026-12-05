@@ -69,6 +69,22 @@ it('accepts a place id string shorthand for details', function () {
     expect(places()->details('place-1'))->toBeInstanceOf(Place::class);
 });
 
+it('encodes the place id so it stays one path segment', function () {
+    Http::fake(['places.googleapis.com/v1/places/*' => Http::response(placeResponse())]);
+
+    places()->details('a?b=c/d');
+
+    Http::assertSent(fn (Request $request): bool => str_starts_with($request->url(), 'https://places.googleapis.com/v1/places/a%3Fb%3Dc%2Fd'));
+});
+
+it('refuses a place id that walks out of the places path', function (string $place) {
+    Http::fake();
+
+    expect(fn () => places()->details($place))->toThrow(InvalidArgumentException::class);
+
+    Http::assertNothingSent();
+})->with(['..', '.']);
+
 it('sends a field mask that asks for types and photos, never the singular bug values', function () {
     Http::fake([
         'places.googleapis.com/v1/places/*' => Http::response(placeResponse()),

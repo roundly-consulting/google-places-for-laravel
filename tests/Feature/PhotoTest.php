@@ -110,3 +110,27 @@ it('reports a failed photo request', function () {
     Event::assertDispatched(PlacesRequestFailed::class, fn (PlacesRequestFailed $event): bool => $event->endpoint === 'photoContents'
         && $event->httpStatus === 404);
 });
+
+it('follows the photo redirect without sending the api key to the image host', function () {
+    Http::fake(function (Request $request) {
+        if (str_starts_with($request->url(), 'https://places.googleapis.com/')) {
+            return Http::response('', 302, ['Location' => 'https://lh3.googleusercontent.com/p/abc']);
+        }
+
+        return Http::response('RAW-IMAGE-BYTES', 200, ['Content-Type' => 'image/jpeg']);
+    });
+
+    expect(GooglePlaces::photoContents('places/p1/photos/abc'))->toBe('RAW-IMAGE-BYTES');
+
+    Http::assertSent(fn (Request $request): bool => str_starts_with($request->url(), 'https://lh3.googleusercontent.com/p/abc')
+        && ! $request->hasHeader('X-Goog-Api-Key'));
+    Http::assertSentCount(2);
+});
+
+it('refuses a photo name that walks out of the photo path', function () {
+    Http::fake();
+
+    expect(fn () => GooglePlaces::photoContents('places/p1/photos/../../../x'))->toThrow(InvalidArgumentException::class);
+
+    Http::assertNothingSent();
+});
