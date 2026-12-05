@@ -1,0 +1,32 @@
+{
+    "place": "{\"name\":\"Somewhere\",\"id\":\"place-1\",\"formattedAddress\":\"123 Main St\",\"types\":[\"home\"],\"geometry\":{\"location\":{\"latitude\":1,\"longitude\":2},\"viewportNorthEast\":{\"latitude\":3,\"longitude\":4},\"viewportSouthWest\":{\"latitude\":5,\"longitude\":6}},\"openingHours\":{\"isOpen\":true,\"periods\":[{\"day\":1,\"from\":\"1000\",\"to\":\"1730\",\"openHour\":10,\"openMinute\":0,\"closeHour\":17,\"closeMinute\":30}]},\"photos\":[\"places\\/place-1\\/photos\\/abc\"],\"raw\":{\"id\":\"place-1\",\"displayName\":{\"text\":\"Somewhere\"},\"formattedAddress\":\"123 Main St\",\"types\":[\"home\"],\"location\":{\"latitude\":1,\"longitude\":2},\"viewport\":{\"high\":{\"latitude\":3,\"longitude\":4},\"low\":{\"latitude\":5,\"longitude\":6}},\"regularOpeningHours\":{\"openNow\":true,\"periods\":[{\"open\":{\"day\":1,\"hour\":10,\"minute\":0},\"close\":{\"day\":1,\"hour\":17,\"minute\":30}}]},\"photos\":[{\"name\":\"places\\/place-1\\/photos\\/abc\"}],\"primaryType\":\"cafe\",\"addressComponents\":[{\"longText\":\"12\",\"shortText\":\"12\",\"types\":[\"street_number\"]},{\"longText\":\"Hlavn\\u00e1\",\"types\":[\"route\"]},{\"longText\":\"Ko\\u0161ice\",\"shortText\":\"KE\",\"types\":[\"locality\",\"political\"]},{\"longText\":\"Slovakia\",\"shortText\":\"SK\",\"types\":[\"country\",\"political\"]}]},\"addressComponents\":[{\"longName\":\"12\",\"shortName\":\"12\",\"types\":[\"street_number\"]},{\"longName\":\"Hlavn\\u00e1\",\"shortName\":\"Hlavn\\u00e1\",\"types\":[\"route\"]},{\"longName\":\"Ko\\u0161ice\",\"shortName\":\"KE\",\"types\":[\"locality\",\"political\"]},{\"longName\":\"Slovakia\",\"shortName\":\"SK\",\"types\":[\"country\",\"political\"]}]}",
+    "bare_place": "{\"name\":\"Bare\",\"id\":null,\"formattedAddress\":null,\"types\":[],\"geometry\":null,\"openingHours\":null,\"photos\":[],\"raw\":[],\"addressComponents\":[]}",
+    "reverse_result": "{\"address\":\"Hlavn\\u00e1 12, 040 01 Ko\\u0161ice, Slovakia\",\"placeId\":\"geo-1\",\"geometry\":{\"location\":{\"latitude\":48.7208,\"longitude\":21.2575},\"viewportNorthEast\":{\"latitude\":48.73,\"longitude\":21.27},\"viewportSouthWest\":{\"latitude\":48.71,\"longitude\":21.25}},\"types\":[\"street_address\"],\"components\":[{\"longName\":\"12\",\"shortName\":\"12\",\"types\":[\"street_number\"]},{\"longName\":\"Hlavn\\u00e1\",\"shortName\":\"Hlavn\\u00e1\",\"types\":[\"route\"]},{\"longName\":\"Ko\\u0161ice\",\"shortName\":\"KE\",\"types\":[\"locality\",\"political\"]},{\"longName\":\"040 01\",\"shortName\":\"040 01\",\"types\":[\"postal_code\"]},{\"longName\":\"Slovakia\",\"shortName\":\"SK\",\"types\":[\"country\",\"political\"]}]}",
+    "prediction": "{\"description\":\"Caf\\u00e9 \\/ Roma\",\"placeId\":\"p1\",\"types\":[],\"mainText\":null,\"secondaryText\":null,\"raw\":{\"placeId\":\"p1\",\"text\":{\"text\":\"Caf\\u00e9 \\/ Roma\"}}}",
+    "distance": "{\"type\":\"walking\",\"humanReadableDistance\":\"1.5 km\",\"distanceInMeters\":1450,\"humanReadableDuration\":\"1h 2m 5s\",\"durationInSeconds\":3725}",
+    "multiple_distances": "{\"type\":\"transit\",\"distances\":[{\"type\":\"transit\",\"humanReadableDistance\":\"0 km\",\"distanceInMeters\":1,\"humanReadableDuration\":\"1s\",\"durationInSeconds\":1}]}",
+    "matrix": "{\"elements\":[{\"originIndex\":0,\"destinationIndex\":0,\"condition\":\"ROUTE_EXISTS\",\"distance\":{\"type\":\"driving\",\"humanReadableDistance\":\"0 km\",\"distanceInMeters\":1,\"humanReadableDuration\":\"1s\",\"durationInSeconds\":1},\"status\":null},{\"originIndex\":0,\"destinationIndex\":1,\"condition\":\"ROUTE_NOT_FOUND\",\"distance\":null,\"status\":\"5\"}],\"originCount\":1,\"destinationCount\":2,\"type\":\"driving\"}",
+    "search_page": "{\"places\":[{\"name\":\"A\",\"id\":null,\"formattedAddress\":null,\"types\":[],\"geometry\":null,\"openingHours\":null,\"photos\":[],\"raw\":[],\"addressComponents\":[]}],\"nextPageToken\":\"token\"}",
+    "check_result": "{\"api\":\"Routes API\",\"ok\":false,\"detail\":\"400 INVALID_ARGUMENT\"}",
+    "photo_query": "{\"name\":\"places\\/p\\/photos\\/a\",\"maxWidth\":400,\"maxHeight\":300,\"contents\":false}",
+    "components": {
+        "street_number": "12",
+        "street": "Hlavná",
+        "city": "Košice",
+        "postal_code": null,
+        "state": null,
+        "country": "Slovakia",
+        "country_code": "SK",
+        "has_route": true,
+        "has_postal_town": false
+    },
+    "helpers": {
+        "is_open_now": true,
+        "primary_type": "cafe",
+        "primary_type_fallback": "museum",
+        "primary_type_none": null,
+        "monday": "[{\"day\":1,\"from\":\"1000\",\"to\":\"1730\",\"openHour\":10,\"openMinute\":0,\"closeHour\":17,\"closeMinute\":30}]",
+        "sunday": "[]",
+        "coordinates": "{\"latitude\":1,\"longitude\":2}"
+    }
+}

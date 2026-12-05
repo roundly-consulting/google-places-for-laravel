@@ -1,0 +1,211 @@
+{
+    "coordinates": [
+        {
+            "value": "[48.1, 17.1]",
+            "errors": []
+        },
+        {
+            "value": "{\"lat\":48.1,\"lng\":17.1}",
+            "errors": []
+        },
+        {
+            "value": "{\"latitude\":-89.9,\"longitude\":179.9}",
+            "errors": []
+        },
+        {
+            "value": "\"48.1,17.1\"",
+            "errors": []
+        },
+        {
+            "value": "[90,-180]",
+            "errors": []
+        },
+        {
+            "value": "[91,17]",
+            "errors": [
+                "The :attribute latitude must be between -90 and 90."
+            ]
+        },
+        {
+            "value": "[45,181]",
+            "errors": [
+                "The :attribute longitude must be between -180 and 180."
+            ]
+        },
+        {
+            "value": "[91,181]",
+            "errors": [
+                "The :attribute latitude must be between -90 and 90.",
+                "The :attribute longitude must be between -180 and 180."
+            ]
+        },
+        {
+            "value": "null",
+            "errors": [
+                "The :attribute must be a valid latitude/longitude pair."
+            ]
+        },
+        {
+            "value": "\"nope\"",
+            "errors": [
+                "The :attribute must be a valid latitude/longitude pair."
+            ]
+        },
+        {
+            "value": "48.1",
+            "errors": [
+                "The :attribute must be a valid latitude/longitude pair."
+            ]
+        },
+        {
+            "value": "[\"a\",\"b\"]",
+            "errors": [
+                "The :attribute must be a valid latitude/longitude pair."
+            ]
+        },
+        {
+            "value": "\" 48.1 , 17.1 \"",
+            "errors": []
+        },
+        {
+            "value": "\"48.1,17.1,5\"",
+            "errors": [
+                "The :attribute must be a valid latitude/longitude pair."
+            ]
+        },
+        {
+            "value": "{\"lat\":\"1e1\",\"lng\":\"0x1A\"}",
+            "errors": [
+                "The :attribute must be a valid latitude/longitude pair."
+            ]
+        },
+        {
+            "value": "{\"0\":1,\"1\":2}",
+            "errors": []
+        },
+        {
+            "value": "{\"lat\":1,\"longitude\":2}",
+            "errors": []
+        },
+        {
+            "value": "{\"lat\":null,\"latitude\":5,\"lng\":1}",
+            "errors": []
+        },
+        {
+            "value": "[true,1]",
+            "errors": [
+                "The :attribute must be a valid latitude/longitude pair."
+            ]
+        },
+        {
+            "value": "[\"1.5\",\"-2.5\"]",
+            "errors": []
+        },
+        {
+            "value": "[]",
+            "errors": [
+                "The :attribute must be a valid latitude/longitude pair."
+            ]
+        },
+        {
+            "value": "{}",
+            "errors": [
+                "The :attribute must be a valid latitude/longitude pair."
+            ]
+        },
+        {
+            "value": "\"1,\"",
+            "errors": [
+                "The :attribute must be a valid latitude/longitude pair."
+            ]
+        },
+        {
+            "value": "\",1\"",
+            "errors": [
+                "The :attribute must be a valid latitude/longitude pair."
+            ]
+        },
+        {
+            "value": "{\"lat\":-90.0000001,\"lng\":0}",
+            "errors": [
+                "The :attribute latitude must be between -90 and 90."
+            ]
+        },
+        {
+            "value": "[\" 1\",\"2 \"]",
+            "errors": []
+        }
+    ],
+    "place_ids": [
+        {
+            "value": "\"ChIJN1t_tDeuEmsRUsoyG83frY4\"",
+            "errors": []
+        },
+        {
+            "value": "\"abcde\"",
+            "errors": [
+                "The :attribute must be a valid Google Place ID."
+            ]
+        },
+        {
+            "value": "\"abcdef\"",
+            "errors": []
+        },
+        {
+            "value": "\"has space\"",
+            "errors": [
+                "The :attribute must be a valid Google Place ID."
+            ]
+        },
+        {
+            "value": "\"a+b/c=d\"",
+            "errors": [
+                "The :attribute must be a valid Google Place ID."
+            ]
+        },
+        {
+            "value": "\"\"",
+            "errors": [
+                "The :attribute must be a valid Google Place ID."
+            ]
+        },
+        {
+            "value": "5",
+            "errors": [
+                "The :attribute must be a valid Google Place ID."
+            ]
+        },
+        {
+            "value": "null",
+            "errors": [
+                "The :attribute must be a valid Google Place ID."
+            ]
+        },
+        {
+            "value": "[\"ChIJN1t_tDeuEmsRUsoyG83frY4\"]",
+            "errors": [
+                "The :attribute must be a valid Google Place ID."
+            ]
+        },
+        {
+            "value": "\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"",
+            "errors": []
+        },
+        {
+            "value": "\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"",
+            "errors": [
+                "The :attribute must be a valid Google Place ID."
+            ]
+        },
+        {
+            "value": "\"abcdef\\n\"",
+            "errors": []
+        },
+        {
+            "value": "\"ÄbcdefÖ\"",
+            "errors": [
+                "The :attribute must be a valid Google Place ID."
+            ]
+        }
+    ]
+}

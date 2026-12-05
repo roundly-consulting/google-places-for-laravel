@@ -1,0 +1,373 @@
+{
+    "locations": [
+        {
+            "latitude": 48.1486,
+            "longitude": 17.1077,
+            "request": "48.1486,17.1077"
+        },
+        {
+            "latitude": 1.0e-5,
+            "longitude": 17,
+            "request": "0.00001,17"
+        },
+        {
+            "latitude": 48.1486,
+            "longitude": -1.2345e-5,
+            "request": "48.1486,-0.000012345"
+        },
+        {
+            "latitude": -0,
+            "longitude": 0,
+            "request": "0,0"
+        },
+        {
+            "latitude": 1.0e-9,
+            "longitude": -1.0e-9,
+            "request": "0.000000001,-0.000000001"
+        },
+        {
+            "latitude": 1,
+            "longitude": 2,
+            "request": "1,2"
+        },
+        {
+            "latitude": 0.1,
+            "longitude": 0.30000000000000004,
+            "request": "0.1,0.3"
+        },
+        {
+            "latitude": -89.99999999999999,
+            "longitude": 179.99999999999997,
+            "request": "-90,180"
+        },
+        {
+            "latitude": 1.0e-5,
+            "longitude": 1.0e-13,
+            "request": "0.00001,0"
+        },
+        {
+            "latitude": 12345678.9,
+            "longitude": -0.5,
+            "request": "12345678.9,-0.5"
+        },
+        {
+            "latitude": 1.5e-7,
+            "longitude": 99,
+            "request": "0.00000015,99"
+        }
+    ],
+    "cache_keys": [
+        {
+            "endpoint": "details",
+            "call": {
+                "place": "place-1"
+            },
+            "key": "google-places:details:d08812c39f1cecd10ebe6f3408669851fe1bb746"
+        },
+        {
+            "endpoint": "details",
+            "call": {
+                "place": "ChIJ/é",
+                "fields": [
+                    "id",
+                    "types"
+                ],
+                "language": "sk",
+                "session_token": "tok"
+            },
+            "key": "google-places:details:e12dca887ebbf78efbb447e66d7a26a8d506dc84"
+        },
+        {
+            "endpoint": "geocode",
+            "call": {
+                "location": [
+                    48.1486,
+                    1.0e-5
+                ],
+                "result_types": [
+                    "route"
+                ]
+            },
+            "key": "google-places:geocode:ffe03f2a3061fedc8c9144f4331368a41c4777b5"
+        },
+        {
+            "endpoint": "geocodeAddress",
+            "call": {
+                "address": "Hlavná 12/A",
+                "region": "sk",
+                "components": [
+                    "country:SK"
+                ]
+            },
+            "key": "google-places:geocodeAddress:22f8f3ef7ac2d5bfad0235d3dd3fc16d9a8f6934"
+        },
+        {
+            "endpoint": "textSearch",
+            "call": {
+                "text": "pizza / \"Bratislava\"",
+                "min_rating": 4,
+                "open_now": true,
+                "bias": {
+                    "circle": {
+                        "center": [
+                            48.1,
+                            17.1
+                        ],
+                        "radius": 500
+                    }
+                }
+            },
+            "key": "google-places:textSearch:6d7ab780fd1dbe1b51e2d4dc026c4dccf5c5d1dc"
+        },
+        {
+            "endpoint": "nearbySearch",
+            "call": {
+                "location": [
+                    48.1486,
+                    17.1077
+                ],
+                "radius": 1000,
+                "included": [
+                    "cafe"
+                ]
+            },
+            "key": "google-places:nearbySearch:de38631e393d344a076fa2a67c018bb514fe7f2b"
+        },
+        {
+            "endpoint": "distance",
+            "call": {
+                "from": [
+                    1,
+                    2
+                ],
+                "to": [
+                    [
+                        3,
+                        4
+                    ],
+                    [
+                        5.5,
+                        6
+                    ]
+                ],
+                "mode": "walking"
+            },
+            "key": "google-places:distance:fe58cd82d73d74714ed680dd491a20bd7e7bcc52"
+        },
+        {
+            "endpoint": "computeMatrix",
+            "call": {
+                "origins": [
+                    [
+                        1,
+                        1
+                    ]
+                ],
+                "destinations": [
+                    [
+                        2,
+                        2
+                    ]
+                ],
+                "departure": "2026-06-26T10:00:00Z"
+            },
+            "key": "google-places:computeMatrix:fb96de1dc0857b7a246d22a9786422c7d6a0d34a"
+        }
+    ],
+    "photo_urls": [
+        {
+            "name": "places/p1/photos/abc",
+            "width": 800,
+            "height": 600,
+            "url": "https://places.googleapis.com/v1/places/p1/photos/abc/media?maxWidthPx=800&maxHeightPx=600&key=<KEY>"
+        },
+        {
+            "name": "/places/p 1/photos/ä",
+            "width": 1600,
+            "height": 1600,
+            "url": "https://places.googleapis.com/v1/places/p 1/photos/ä/media?maxWidthPx=1600&maxHeightPx=1600&key=<KEY>"
+        }
+    ],
+    "meters": [
+        {
+            "meters": 0,
+            "human": "0 km"
+        },
+        {
+            "meters": 1,
+            "human": "0 km"
+        },
+        {
+            "meters": 49,
+            "human": "0 km"
+        },
+        {
+            "meters": 50,
+            "human": "0.1 km"
+        },
+        {
+            "meters": 999,
+            "human": "1 km"
+        },
+        {
+            "meters": 1000,
+            "human": "1 km"
+        },
+        {
+            "meters": 1049,
+            "human": "1 km"
+        },
+        {
+            "meters": 1050,
+            "human": "1.1 km"
+        },
+        {
+            "meters": 1450,
+            "human": "1.5 km"
+        },
+        {
+            "meters": 10000,
+            "human": "10 km"
+        },
+        {
+            "meters": 15050,
+            "human": "15.1 km"
+        },
+        {
+            "meters": 123456,
+            "human": "123.5 km"
+        },
+        {
+            "meters": 999999999,
+            "human": "1000000 km"
+        },
+        {
+            "meters": -1,
+            "human": "-0 km"
+        },
+        {
+            "meters": -1450,
+            "human": "-1.5 km"
+        },
+        {
+            "meters": 9223372036854775807,
+            "human": "9.2233720368548E+15 km"
+        }
+    ],
+    "durations": [
+        {
+            "seconds": 0,
+            "human": "0s"
+        },
+        {
+            "seconds": 1,
+            "human": "1s"
+        },
+        {
+            "seconds": 59,
+            "human": "59s"
+        },
+        {
+            "seconds": 60,
+            "human": "1m"
+        },
+        {
+            "seconds": 61,
+            "human": "1m 1s"
+        },
+        {
+            "seconds": 600,
+            "human": "10m"
+        },
+        {
+            "seconds": 3599,
+            "human": "59m 59s"
+        },
+        {
+            "seconds": 3600,
+            "human": "1h"
+        },
+        {
+            "seconds": 3725,
+            "human": "1h 2m 5s"
+        },
+        {
+            "seconds": 86399,
+            "human": "23h 59m 59s"
+        },
+        {
+            "seconds": 86400,
+            "human": "1d"
+        },
+        {
+            "seconds": 90061,
+            "human": "1d 1h 1m 1s"
+        },
+        {
+            "seconds": 604799,
+            "human": "6d 23h 59m 59s"
+        },
+        {
+            "seconds": 604800,
+            "human": "1w"
+        },
+        {
+            "seconds": 2419199,
+            "human": "3w 6d 23h 59m 59s"
+        },
+        {
+            "seconds": 2419200,
+            "human": "1mo"
+        },
+        {
+            "seconds": 2678400,
+            "human": "1mo 3d"
+        },
+        {
+            "seconds": 29030400,
+            "human": "1yr"
+        },
+        {
+            "seconds": 31536000,
+            "human": "1yr 1mo 1d"
+        },
+        {
+            "seconds": 63072000,
+            "human": "2yrs 2mos 2d"
+        },
+        {
+            "seconds": 1000000000,
+            "human": "34yrs 5mos 1w 3d 1h 46m 40s"
+        },
+        {
+            "seconds": -5,
+            "human": "5s"
+        },
+        {
+            "seconds": -3725,
+            "human": "1h 2m 5s"
+        }
+    ],
+    "travel_modes": [
+        {
+            "value": "driving",
+            "routes": "DRIVE",
+            "label": "Driving"
+        },
+        {
+            "value": "walking",
+            "routes": "WALK",
+            "label": "Walking"
+        },
+        {
+            "value": "bicycling",
+            "routes": "BICYCLE",
+            "label": "Bicycling"
+        },
+        {
+            "value": "transit",
+            "routes": "TRANSIT",
+            "label": "Transit"
+        }
+    ]
+}

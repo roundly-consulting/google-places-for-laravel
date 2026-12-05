@@ -1,0 +1,2583 @@
+[
+    {
+        "name": "details",
+        "config": {},
+        "repeat": 1,
+        "call": {
+            "kind": "details",
+            "place": "place-1"
+        },
+        "responses": [
+            {
+                "body": "{\"id\":\"place-1\",\"displayName\":{\"text\":\"Somewhere\"},\"formattedAddress\":\"123 Main St\",\"types\":[\"home\"],\"location\":{\"latitude\":1,\"longitude\":2},\"viewport\":{\"high\":{\"latitude\":3,\"longitude\":4},\"low\":{\"latitude\":5,\"longitude\":6}},\"regularOpeningHours\":{\"openNow\":true,\"periods\":[{\"open\":{\"day\":1,\"hour\":10,\"minute\":0},\"close\":{\"day\":1,\"hour\":17,\"minute\":30}}]},\"photos\":[{\"name\":\"places\\/place-1\\/photos\\/abc\"}],\"primaryType\":\"cafe\",\"addressComponents\":[{\"longText\":\"12\",\"shortText\":\"12\",\"types\":[\"street_number\"]},{\"longText\":\"Hlavn\\u00e1\",\"types\":[\"route\"]},{\"longText\":\"Ko\\u0161ice\",\"shortText\":\"KE\",\"types\":[\"locality\",\"political\"]},{\"longText\":\"Slovakia\",\"shortText\":\"SK\",\"types\":[\"country\",\"political\"]}]}"
+            }
+        ],
+        "requests": [
+            {
+                "method": "GET",
+                "url": "https://places.googleapis.com/v1/places/place-1?languageCode=en",
+                "headers": {
+                    "x-goog-api-key": "<KEY>",
+                    "x-goog-fieldmask": "id,displayName,formattedAddress,location,viewport,types,regularOpeningHours,photos"
+                },
+                "body": null
+            }
+        ],
+        "events": [
+            {
+                "event": "received",
+                "endpoint": "details",
+                "http_status": 200,
+                "google_status": null
+            }
+        ],
+        "result": "{\"name\":\"Somewhere\",\"id\":\"place-1\",\"formattedAddress\":\"123 Main St\",\"types\":[\"home\"],\"geometry\":{\"location\":{\"latitude\":1,\"longitude\":2},\"viewportNorthEast\":{\"latitude\":3,\"longitude\":4},\"viewportSouthWest\":{\"latitude\":5,\"longitude\":6}},\"openingHours\":{\"isOpen\":true,\"periods\":[{\"day\":1,\"from\":\"1000\",\"to\":\"1730\",\"openHour\":10,\"openMinute\":0,\"closeHour\":17,\"closeMinute\":30}]},\"photos\":[\"places\\/place-1\\/photos\\/abc\"],\"raw\":{\"id\":\"place-1\",\"displayName\":{\"text\":\"Somewhere\"},\"formattedAddress\":\"123 Main St\",\"types\":[\"home\"],\"location\":{\"latitude\":1,\"longitude\":2},\"viewport\":{\"high\":{\"latitude\":3,\"longitude\":4},\"low\":{\"latitude\":5,\"longitude\":6}},\"regularOpeningHours\":{\"openNow\":true,\"periods\":[{\"open\":{\"day\":1,\"hour\":10,\"minute\":0},\"close\":{\"day\":1,\"hour\":17,\"minute\":30}}]},\"photos\":[{\"name\":\"places\\/place-1\\/photos\\/abc\"}],\"primaryType\":\"cafe\",\"addressComponents\":[{\"longText\":\"12\",\"shortText\":\"12\",\"types\":[\"street_number\"]},{\"longText\":\"Hlavn\\u00e1\",\"types\":[\"route\"]},{\"longText\":\"Ko\\u0161ice\",\"shortText\":\"KE\",\"types\":[\"locality\",\"political\"]},{\"longText\":\"Slovakia\",\"shortText\":\"SK\",\"types\":[\"country\",\"political\"]}]},\"addressComponents\":[{\"longName\":\"12\",\"shortName\":\"12\",\"types\":[\"street_number\"]},{\"longName\":\"Hlavn\\u00e1\",\"shortName\":\"Hlavn\\u00e1\",\"types\":[\"route\"]},{\"longName\":\"Ko\\u0161ice\",\"shortName\":\"KE\",\"types\":[\"locality\",\"political\"]},{\"longName\":\"Slovakia\",\"shortName\":\"SK\",\"types\":[\"country\",\"political\"]}]}"
+    },
+    {
+        "name": "details with a mask, a language and a session token",
+        "config": {},
+        "repeat": 1,
+        "call": {
+            "kind": "details",
+            "place": "ChIJ/x y",
+            "fields": [
+                "id",
+                "displayName",
+                "addressComponents"
+            ],
+            "language": "sk",
+            "session_token": "tok-1"
+        },
+        "responses": [
+            {
+                "body": "{\"id\":\"place-1\",\"displayName\":{\"text\":\"Somewhere\"},\"formattedAddress\":\"123 Main St\",\"types\":[\"home\"],\"location\":{\"latitude\":1,\"longitude\":2},\"viewport\":{\"high\":{\"latitude\":3,\"longitude\":4},\"low\":{\"latitude\":5,\"longitude\":6}},\"regularOpeningHours\":{\"openNow\":true,\"periods\":[{\"open\":{\"day\":1,\"hour\":10,\"minute\":0},\"close\":{\"day\":1,\"hour\":17,\"minute\":30}}]},\"photos\":[{\"name\":\"places\\/place-1\\/photos\\/abc\"}],\"primaryType\":\"cafe\",\"addressComponents\":[{\"longText\":\"12\",\"shortText\":\"12\",\"types\":[\"street_number\"]},{\"longText\":\"Hlavn\\u00e1\",\"types\":[\"route\"]},{\"longText\":\"Ko\\u0161ice\",\"shortText\":\"KE\",\"types\":[\"locality\",\"political\"]},{\"longText\":\"Slovakia\",\"shortText\":\"SK\",\"types\":[\"country\",\"political\"]}]}"
+            }
+        ],
+        "requests": [
+            {
+                "method": "GET",
+                "url": "https://places.googleapis.com/v1/places/ChIJ/x%20y?languageCode=sk&sessionToken=tok-1",
+                "headers": {
+                    "x-goog-api-key": "<KEY>",
+                    "x-goog-fieldmask": "id,displayName,addressComponents"
+                },
+                "body": null
+            }
+        ],
+        "events": [
+            {
+                "event": "received",
+                "endpoint": "details",
+                "http_status": 200,
+                "google_status": null
+            }
+        ],
+        "result": "{\"name\":\"Somewhere\",\"id\":\"place-1\",\"formattedAddress\":\"123 Main St\",\"types\":[\"home\"],\"geometry\":{\"location\":{\"latitude\":1,\"longitude\":2},\"viewportNorthEast\":{\"latitude\":3,\"longitude\":4},\"viewportSouthWest\":{\"latitude\":5,\"longitude\":6}},\"openingHours\":{\"isOpen\":true,\"periods\":[{\"day\":1,\"from\":\"1000\",\"to\":\"1730\",\"openHour\":10,\"openMinute\":0,\"closeHour\":17,\"closeMinute\":30}]},\"photos\":[\"places\\/place-1\\/photos\\/abc\"],\"raw\":{\"id\":\"place-1\",\"displayName\":{\"text\":\"Somewhere\"},\"formattedAddress\":\"123 Main St\",\"types\":[\"home\"],\"location\":{\"latitude\":1,\"longitude\":2},\"viewport\":{\"high\":{\"latitude\":3,\"longitude\":4},\"low\":{\"latitude\":5,\"longitude\":6}},\"regularOpeningHours\":{\"openNow\":true,\"periods\":[{\"open\":{\"day\":1,\"hour\":10,\"minute\":0},\"close\":{\"day\":1,\"hour\":17,\"minute\":30}}]},\"photos\":[{\"name\":\"places\\/place-1\\/photos\\/abc\"}],\"primaryType\":\"cafe\",\"addressComponents\":[{\"longText\":\"12\",\"shortText\":\"12\",\"types\":[\"street_number\"]},{\"longText\":\"Hlavn\\u00e1\",\"types\":[\"route\"]},{\"longText\":\"Ko\\u0161ice\",\"shortText\":\"KE\",\"types\":[\"locality\",\"political\"]},{\"longText\":\"Slovakia\",\"shortText\":\"SK\",\"types\":[\"country\",\"political\"]}]},\"addressComponents\":[{\"longName\":\"12\",\"shortName\":\"12\",\"types\":[\"street_number\"]},{\"longName\":\"Hlavn\\u00e1\",\"shortName\":\"Hlavn\\u00e1\",\"types\":[\"route\"]},{\"longName\":\"Ko\\u0161ice\",\"shortName\":\"KE\",\"types\":[\"locality\",\"political\"]},{\"longName\":\"Slovakia\",\"shortName\":\"SK\",\"types\":[\"country\",\"political\"]}]}"
+    },
+    {
+        "name": "details not found",
+        "config": {},
+        "repeat": 1,
+        "call": {
+            "kind": "details",
+            "place": "missing"
+        },
+        "responses": [
+            {
+                "body": "{\"error\":{\"code\":404,\"message\":\"Not found\",\"status\":\"NOT_FOUND\"}}",
+                "status": 404
+            }
+        ],
+        "requests": [
+            {
+                "method": "GET",
+                "url": "https://places.googleapis.com/v1/places/missing?languageCode=en",
+                "headers": {
+                    "x-goog-api-key": "<KEY>",
+                    "x-goog-fieldmask": "id,displayName,formattedAddress,location,viewport,types,regularOpeningHours,photos"
+                },
+                "body": null
+            }
+        ],
+        "events": [
+            {
+                "event": "received",
+                "endpoint": "details",
+                "http_status": 404,
+                "google_status": "NOT_FOUND"
+            }
+        ],
+        "result": "null"
+    },
+    {
+        "name": "details denied",
+        "config": {},
+        "repeat": 1,
+        "call": {
+            "kind": "details",
+            "place": "place-1"
+        },
+        "responses": [
+            {
+                "body": "{\"error\":{\"status\":\"PERMISSION_DENIED\",\"message\":\"The key GoogleApiKey is denied.\"}}",
+                "status": 403
+            }
+        ],
+        "requests": [
+            {
+                "method": "GET",
+                "url": "https://places.googleapis.com/v1/places/place-1?languageCode=en",
+                "headers": {
+                    "x-goog-api-key": "<KEY>",
+                    "x-goog-fieldmask": "id,displayName,formattedAddress,location,viewport,types,regularOpeningHours,photos"
+                },
+                "body": null
+            }
+        ],
+        "events": [
+            {
+                "event": "failed",
+                "endpoint": "details",
+                "http_status": 403,
+                "google_status": "PERMISSION_DENIED",
+                "message": "The key ********iKey is denied."
+            }
+        ],
+        "error": {
+            "message": "Places API request failed. Response: {\"error\":{\"status\":\"PERMISSION_DENIED\",\"message\":\"The key ********iKey is denied.\"}}",
+            "code": 403,
+            "google_status": "PERMISSION_DENIED",
+            "google_reason": null,
+            "google_error_message": "The key ********iKey is denied.",
+            "rate_limited": false,
+            "denied": true,
+            "unreachable": false,
+            "invalid_request": false
+        }
+    },
+    {
+        "name": "details server error",
+        "config": {},
+        "repeat": 1,
+        "call": {
+            "kind": "details",
+            "place": "place-1"
+        },
+        "responses": [
+            {
+                "status": 500,
+                "body": "upstream exploded"
+            }
+        ],
+        "requests": [
+            {
+                "method": "GET",
+                "url": "https://places.googleapis.com/v1/places/place-1?languageCode=en",
+                "headers": {
+                    "x-goog-api-key": "<KEY>",
+                    "x-goog-fieldmask": "id,displayName,formattedAddress,location,viewport,types,regularOpeningHours,photos"
+                },
+                "body": null
+            }
+        ],
+        "events": [
+            {
+                "event": "failed",
+                "endpoint": "details",
+                "http_status": 500,
+                "google_status": null,
+                "message": ""
+            }
+        ],
+        "error": {
+            "message": "Places API request failed. Response: upstream exploded",
+            "code": 500,
+            "google_status": null,
+            "google_reason": null,
+            "google_error_message": null,
+            "rate_limited": false,
+            "denied": false,
+            "unreachable": false,
+            "invalid_request": false
+        }
+    },
+    {
+        "name": "details cached",
+        "config": {
+            "cache.enabled": true
+        },
+        "repeat": 2,
+        "call": {
+            "kind": "details",
+            "place": "place-1"
+        },
+        "responses": [
+            {
+                "body": "{\"id\":\"place-1\",\"displayName\":{\"text\":\"Somewhere\"},\"formattedAddress\":\"123 Main St\",\"types\":[\"home\"],\"location\":{\"latitude\":1,\"longitude\":2},\"viewport\":{\"high\":{\"latitude\":3,\"longitude\":4},\"low\":{\"latitude\":5,\"longitude\":6}},\"regularOpeningHours\":{\"openNow\":true,\"periods\":[{\"open\":{\"day\":1,\"hour\":10,\"minute\":0},\"close\":{\"day\":1,\"hour\":17,\"minute\":30}}]},\"photos\":[{\"name\":\"places\\/place-1\\/photos\\/abc\"}],\"primaryType\":\"cafe\",\"addressComponents\":[{\"longText\":\"12\",\"shortText\":\"12\",\"types\":[\"street_number\"]},{\"longText\":\"Hlavn\\u00e1\",\"types\":[\"route\"]},{\"longText\":\"Ko\\u0161ice\",\"shortText\":\"KE\",\"types\":[\"locality\",\"political\"]},{\"longText\":\"Slovakia\",\"shortText\":\"SK\",\"types\":[\"country\",\"political\"]}]}"
+            }
+        ],
+        "requests": [
+            {
+                "method": "GET",
+                "url": "https://places.googleapis.com/v1/places/place-1?languageCode=en",
+                "headers": {
+                    "x-goog-api-key": "<KEY>",
+                    "x-goog-fieldmask": "id,displayName,formattedAddress,location,viewport,types,regularOpeningHours,photos"
+                },
+                "body": null
+            }
+        ],
+        "events": [
+            {
+                "event": "received",
+                "endpoint": "details",
+                "http_status": 200,
+                "google_status": null
+            }
+        ],
+        "result": "{\"name\":\"Somewhere\",\"id\":\"place-1\",\"formattedAddress\":\"123 Main St\",\"types\":[\"home\"],\"geometry\":{\"location\":{\"latitude\":1,\"longitude\":2},\"viewportNorthEast\":{\"latitude\":3,\"longitude\":4},\"viewportSouthWest\":{\"latitude\":5,\"longitude\":6}},\"openingHours\":{\"isOpen\":true,\"periods\":[{\"day\":1,\"from\":\"1000\",\"to\":\"1730\",\"openHour\":10,\"openMinute\":0,\"closeHour\":17,\"closeMinute\":30}]},\"photos\":[\"places\\/place-1\\/photos\\/abc\"],\"raw\":{\"id\":\"place-1\",\"displayName\":{\"text\":\"Somewhere\"},\"formattedAddress\":\"123 Main St\",\"types\":[\"home\"],\"location\":{\"latitude\":1,\"longitude\":2},\"viewport\":{\"high\":{\"latitude\":3,\"longitude\":4},\"low\":{\"latitude\":5,\"longitude\":6}},\"regularOpeningHours\":{\"openNow\":true,\"periods\":[{\"open\":{\"day\":1,\"hour\":10,\"minute\":0},\"close\":{\"day\":1,\"hour\":17,\"minute\":30}}]},\"photos\":[{\"name\":\"places\\/place-1\\/photos\\/abc\"}],\"primaryType\":\"cafe\",\"addressComponents\":[{\"longText\":\"12\",\"shortText\":\"12\",\"types\":[\"street_number\"]},{\"longText\":\"Hlavn\\u00e1\",\"types\":[\"route\"]},{\"longText\":\"Ko\\u0161ice\",\"shortText\":\"KE\",\"types\":[\"locality\",\"political\"]},{\"longText\":\"Slovakia\",\"shortText\":\"SK\",\"types\":[\"country\",\"political\"]}]},\"addressComponents\":[{\"longName\":\"12\",\"shortName\":\"12\",\"types\":[\"street_number\"]},{\"longName\":\"Hlavn\\u00e1\",\"shortName\":\"Hlavn\\u00e1\",\"types\":[\"route\"]},{\"longName\":\"Ko\\u0161ice\",\"shortName\":\"KE\",\"types\":[\"locality\",\"political\"]},{\"longName\":\"Slovakia\",\"shortName\":\"SK\",\"types\":[\"country\",\"political\"]}]}"
+    },
+    {
+        "name": "details not found cached",
+        "config": {
+            "cache.enabled": true
+        },
+        "repeat": 2,
+        "call": {
+            "kind": "details",
+            "place": "missing"
+        },
+        "responses": [
+            {
+                "body": "[]",
+                "status": 404
+            }
+        ],
+        "requests": [
+            {
+                "method": "GET",
+                "url": "https://places.googleapis.com/v1/places/missing?languageCode=en",
+                "headers": {
+                    "x-goog-api-key": "<KEY>",
+                    "x-goog-fieldmask": "id,displayName,formattedAddress,location,viewport,types,regularOpeningHours,photos"
+                },
+                "body": null
+            }
+        ],
+        "events": [
+            {
+                "event": "received",
+                "endpoint": "details",
+                "http_status": 404,
+                "google_status": null
+            }
+        ],
+        "result": "null"
+    },
+    {
+        "name": "details fresh writes through",
+        "config": {
+            "cache.enabled": true
+        },
+        "repeat": 2,
+        "call": {
+            "kind": "details",
+            "place": "place-1",
+            "fresh": true
+        },
+        "responses": [
+            {
+                "body": "{\"id\":\"place-1\",\"displayName\":{\"text\":\"Somewhere\"},\"formattedAddress\":\"123 Main St\",\"types\":[\"home\"],\"location\":{\"latitude\":1,\"longitude\":2},\"viewport\":{\"high\":{\"latitude\":3,\"longitude\":4},\"low\":{\"latitude\":5,\"longitude\":6}},\"regularOpeningHours\":{\"openNow\":true,\"periods\":[{\"open\":{\"day\":1,\"hour\":10,\"minute\":0},\"close\":{\"day\":1,\"hour\":17,\"minute\":30}}]},\"photos\":[{\"name\":\"places\\/place-1\\/photos\\/abc\"}],\"primaryType\":\"cafe\",\"addressComponents\":[{\"longText\":\"12\",\"shortText\":\"12\",\"types\":[\"street_number\"]},{\"longText\":\"Hlavn\\u00e1\",\"types\":[\"route\"]},{\"longText\":\"Ko\\u0161ice\",\"shortText\":\"KE\",\"types\":[\"locality\",\"political\"]},{\"longText\":\"Slovakia\",\"shortText\":\"SK\",\"types\":[\"country\",\"political\"]}]}"
+            },
+            {
+                "body": "{\"id\":\"place-1\",\"displayName\":{\"text\":\"Renamed\"},\"formattedAddress\":\"123 Main St\",\"types\":[\"home\"],\"location\":{\"latitude\":1,\"longitude\":2},\"viewport\":{\"high\":{\"latitude\":3,\"longitude\":4},\"low\":{\"latitude\":5,\"longitude\":6}},\"regularOpeningHours\":{\"openNow\":true,\"periods\":[{\"open\":{\"day\":1,\"hour\":10,\"minute\":0},\"close\":{\"day\":1,\"hour\":17,\"minute\":30}}]},\"photos\":[{\"name\":\"places\\/place-1\\/photos\\/abc\"}],\"primaryType\":\"cafe\",\"addressComponents\":[{\"longText\":\"12\",\"shortText\":\"12\",\"types\":[\"street_number\"]},{\"longText\":\"Hlavn\\u00e1\",\"types\":[\"route\"]},{\"longText\":\"Ko\\u0161ice\",\"shortText\":\"KE\",\"types\":[\"locality\",\"political\"]},{\"longText\":\"Slovakia\",\"shortText\":\"SK\",\"types\":[\"country\",\"political\"]}]}"
+            }
+        ],
+        "requests": [
+            {
+                "method": "GET",
+                "url": "https://places.googleapis.com/v1/places/place-1?languageCode=en",
+                "headers": {
+                    "x-goog-api-key": "<KEY>",
+                    "x-goog-fieldmask": "id,displayName,formattedAddress,location,viewport,types,regularOpeningHours,photos"
+                },
+                "body": null
+            },
+            {
+                "method": "GET",
+                "url": "https://places.googleapis.com/v1/places/place-1?languageCode=en",
+                "headers": {
+                    "x-goog-api-key": "<KEY>",
+                    "x-goog-fieldmask": "id,displayName,formattedAddress,location,viewport,types,regularOpeningHours,photos"
+                },
+                "body": null
+            }
+        ],
+        "events": [
+            {
+                "event": "received",
+                "endpoint": "details",
+                "http_status": 200,
+                "google_status": null
+            },
+            {
+                "event": "received",
+                "endpoint": "details",
+                "http_status": 200,
+                "google_status": null
+            }
+        ],
+        "result": "{\"name\":\"Renamed\",\"id\":\"place-1\",\"formattedAddress\":\"123 Main St\",\"types\":[\"home\"],\"geometry\":{\"location\":{\"latitude\":1,\"longitude\":2},\"viewportNorthEast\":{\"latitude\":3,\"longitude\":4},\"viewportSouthWest\":{\"latitude\":5,\"longitude\":6}},\"openingHours\":{\"isOpen\":true,\"periods\":[{\"day\":1,\"from\":\"1000\",\"to\":\"1730\",\"openHour\":10,\"openMinute\":0,\"closeHour\":17,\"closeMinute\":30}]},\"photos\":[\"places\\/place-1\\/photos\\/abc\"],\"raw\":{\"id\":\"place-1\",\"displayName\":{\"text\":\"Renamed\"},\"formattedAddress\":\"123 Main St\",\"types\":[\"home\"],\"location\":{\"latitude\":1,\"longitude\":2},\"viewport\":{\"high\":{\"latitude\":3,\"longitude\":4},\"low\":{\"latitude\":5,\"longitude\":6}},\"regularOpeningHours\":{\"openNow\":true,\"periods\":[{\"open\":{\"day\":1,\"hour\":10,\"minute\":0},\"close\":{\"day\":1,\"hour\":17,\"minute\":30}}]},\"photos\":[{\"name\":\"places\\/place-1\\/photos\\/abc\"}],\"primaryType\":\"cafe\",\"addressComponents\":[{\"longText\":\"12\",\"shortText\":\"12\",\"types\":[\"street_number\"]},{\"longText\":\"Hlavn\\u00e1\",\"types\":[\"route\"]},{\"longText\":\"Ko\\u0161ice\",\"shortText\":\"KE\",\"types\":[\"locality\",\"political\"]},{\"longText\":\"Slovakia\",\"shortText\":\"SK\",\"types\":[\"country\",\"political\"]}]},\"addressComponents\":[{\"longName\":\"12\",\"shortName\":\"12\",\"types\":[\"street_number\"]},{\"longName\":\"Hlavn\\u00e1\",\"shortName\":\"Hlavn\\u00e1\",\"types\":[\"route\"]},{\"longName\":\"Ko\\u0161ice\",\"shortName\":\"KE\",\"types\":[\"locality\",\"political\"]},{\"longName\":\"Slovakia\",\"shortName\":\"SK\",\"types\":[\"country\",\"political\"]}]}"
+    },
+    {
+        "name": "details unreachable after retries",
+        "config": {
+            "http.retries": 2
+        },
+        "repeat": 1,
+        "call": {
+            "kind": "details",
+            "place": "place-1"
+        },
+        "responses": [
+            "connection",
+            "connection",
+            "connection"
+        ],
+        "requests": [],
+        "events": [
+            {
+                "event": "failed",
+                "endpoint": "details",
+                "http_status": 0,
+                "google_status": null,
+                "message": "Could not reach the Google Places API: cURL error 7: Failed to connect for https://places.googleapis.com/v1/places/place-1?languageCode=en"
+            }
+        ],
+        "error": {
+            "message": "Could not reach the Google Places API: cURL error 7: Failed to connect for https://places.googleapis.com/v1/places/place-1?languageCode=en",
+            "code": 0,
+            "google_status": null,
+            "google_reason": null,
+            "google_error_message": null,
+            "rate_limited": false,
+            "denied": false,
+            "unreachable": true,
+            "invalid_request": false
+        }
+    },
+    {
+        "name": "details retried then answered",
+        "config": {
+            "http.retries": 2
+        },
+        "repeat": 1,
+        "call": {
+            "kind": "details",
+            "place": "place-1"
+        },
+        "responses": [
+            "connection",
+            {
+                "body": "{\"id\":\"place-1\",\"displayName\":{\"text\":\"Somewhere\"},\"formattedAddress\":\"123 Main St\",\"types\":[\"home\"],\"location\":{\"latitude\":1,\"longitude\":2},\"viewport\":{\"high\":{\"latitude\":3,\"longitude\":4},\"low\":{\"latitude\":5,\"longitude\":6}},\"regularOpeningHours\":{\"openNow\":true,\"periods\":[{\"open\":{\"day\":1,\"hour\":10,\"minute\":0},\"close\":{\"day\":1,\"hour\":17,\"minute\":30}}]},\"photos\":[{\"name\":\"places\\/place-1\\/photos\\/abc\"}],\"primaryType\":\"cafe\",\"addressComponents\":[{\"longText\":\"12\",\"shortText\":\"12\",\"types\":[\"street_number\"]},{\"longText\":\"Hlavn\\u00e1\",\"types\":[\"route\"]},{\"longText\":\"Ko\\u0161ice\",\"shortText\":\"KE\",\"types\":[\"locality\",\"political\"]},{\"longText\":\"Slovakia\",\"shortText\":\"SK\",\"types\":[\"country\",\"political\"]}]}"
+            }
+        ],
+        "requests": [
+            {
+                "method": "GET",
+                "url": "https://places.googleapis.com/v1/places/place-1?languageCode=en",
+                "headers": {
+                    "x-goog-api-key": "<KEY>",
+                    "x-goog-fieldmask": "id,displayName,formattedAddress,location,viewport,types,regularOpeningHours,photos"
+                },
+                "body": null
+            }
+        ],
+        "events": [
+            {
+                "event": "received",
+                "endpoint": "details",
+                "http_status": 200,
+                "google_status": null
+            }
+        ],
+        "result": "{\"name\":\"Somewhere\",\"id\":\"place-1\",\"formattedAddress\":\"123 Main St\",\"types\":[\"home\"],\"geometry\":{\"location\":{\"latitude\":1,\"longitude\":2},\"viewportNorthEast\":{\"latitude\":3,\"longitude\":4},\"viewportSouthWest\":{\"latitude\":5,\"longitude\":6}},\"openingHours\":{\"isOpen\":true,\"periods\":[{\"day\":1,\"from\":\"1000\",\"to\":\"1730\",\"openHour\":10,\"openMinute\":0,\"closeHour\":17,\"closeMinute\":30}]},\"photos\":[\"places\\/place-1\\/photos\\/abc\"],\"raw\":{\"id\":\"place-1\",\"displayName\":{\"text\":\"Somewhere\"},\"formattedAddress\":\"123 Main St\",\"types\":[\"home\"],\"location\":{\"latitude\":1,\"longitude\":2},\"viewport\":{\"high\":{\"latitude\":3,\"longitude\":4},\"low\":{\"latitude\":5,\"longitude\":6}},\"regularOpeningHours\":{\"openNow\":true,\"periods\":[{\"open\":{\"day\":1,\"hour\":10,\"minute\":0},\"close\":{\"day\":1,\"hour\":17,\"minute\":30}}]},\"photos\":[{\"name\":\"places\\/place-1\\/photos\\/abc\"}],\"primaryType\":\"cafe\",\"addressComponents\":[{\"longText\":\"12\",\"shortText\":\"12\",\"types\":[\"street_number\"]},{\"longText\":\"Hlavn\\u00e1\",\"types\":[\"route\"]},{\"longText\":\"Ko\\u0161ice\",\"shortText\":\"KE\",\"types\":[\"locality\",\"political\"]},{\"longText\":\"Slovakia\",\"shortText\":\"SK\",\"types\":[\"country\",\"political\"]}]},\"addressComponents\":[{\"longName\":\"12\",\"shortName\":\"12\",\"types\":[\"street_number\"]},{\"longName\":\"Hlavn\\u00e1\",\"shortName\":\"Hlavn\\u00e1\",\"types\":[\"route\"]},{\"longName\":\"Ko\\u0161ice\",\"shortName\":\"KE\",\"types\":[\"locality\",\"political\"]},{\"longName\":\"Slovakia\",\"shortName\":\"SK\",\"types\":[\"country\",\"political\"]}]}"
+    },
+    {
+        "name": "details from a proxied host",
+        "config": {
+            "hosts.places": "https://proxy.test/places/v1/"
+        },
+        "repeat": 1,
+        "call": {
+            "kind": "details",
+            "place": "place-1"
+        },
+        "responses": [
+            {
+                "body": "{\"id\":\"place-1\",\"displayName\":{\"text\":\"Somewhere\"},\"formattedAddress\":\"123 Main St\",\"types\":[\"home\"],\"location\":{\"latitude\":1,\"longitude\":2},\"viewport\":{\"high\":{\"latitude\":3,\"longitude\":4},\"low\":{\"latitude\":5,\"longitude\":6}},\"regularOpeningHours\":{\"openNow\":true,\"periods\":[{\"open\":{\"day\":1,\"hour\":10,\"minute\":0},\"close\":{\"day\":1,\"hour\":17,\"minute\":30}}]},\"photos\":[{\"name\":\"places\\/place-1\\/photos\\/abc\"}],\"primaryType\":\"cafe\",\"addressComponents\":[{\"longText\":\"12\",\"shortText\":\"12\",\"types\":[\"street_number\"]},{\"longText\":\"Hlavn\\u00e1\",\"types\":[\"route\"]},{\"longText\":\"Ko\\u0161ice\",\"shortText\":\"KE\",\"types\":[\"locality\",\"political\"]},{\"longText\":\"Slovakia\",\"shortText\":\"SK\",\"types\":[\"country\",\"political\"]}]}"
+            }
+        ],
+        "requests": [
+            {
+                "method": "GET",
+                "url": "https://proxy.test/places/v1/places/place-1?languageCode=en",
+                "headers": {
+                    "x-goog-api-key": "<KEY>",
+                    "x-goog-fieldmask": "id,displayName,formattedAddress,location,viewport,types,regularOpeningHours,photos"
+                },
+                "body": null
+            }
+        ],
+        "events": [
+            {
+                "event": "received",
+                "endpoint": "details",
+                "http_status": 200,
+                "google_status": null
+            }
+        ],
+        "result": "{\"name\":\"Somewhere\",\"id\":\"place-1\",\"formattedAddress\":\"123 Main St\",\"types\":[\"home\"],\"geometry\":{\"location\":{\"latitude\":1,\"longitude\":2},\"viewportNorthEast\":{\"latitude\":3,\"longitude\":4},\"viewportSouthWest\":{\"latitude\":5,\"longitude\":6}},\"openingHours\":{\"isOpen\":true,\"periods\":[{\"day\":1,\"from\":\"1000\",\"to\":\"1730\",\"openHour\":10,\"openMinute\":0,\"closeHour\":17,\"closeMinute\":30}]},\"photos\":[\"places\\/place-1\\/photos\\/abc\"],\"raw\":{\"id\":\"place-1\",\"displayName\":{\"text\":\"Somewhere\"},\"formattedAddress\":\"123 Main St\",\"types\":[\"home\"],\"location\":{\"latitude\":1,\"longitude\":2},\"viewport\":{\"high\":{\"latitude\":3,\"longitude\":4},\"low\":{\"latitude\":5,\"longitude\":6}},\"regularOpeningHours\":{\"openNow\":true,\"periods\":[{\"open\":{\"day\":1,\"hour\":10,\"minute\":0},\"close\":{\"day\":1,\"hour\":17,\"minute\":30}}]},\"photos\":[{\"name\":\"places\\/place-1\\/photos\\/abc\"}],\"primaryType\":\"cafe\",\"addressComponents\":[{\"longText\":\"12\",\"shortText\":\"12\",\"types\":[\"street_number\"]},{\"longText\":\"Hlavn\\u00e1\",\"types\":[\"route\"]},{\"longText\":\"Ko\\u0161ice\",\"shortText\":\"KE\",\"types\":[\"locality\",\"political\"]},{\"longText\":\"Slovakia\",\"shortText\":\"SK\",\"types\":[\"country\",\"political\"]}]},\"addressComponents\":[{\"longName\":\"12\",\"shortName\":\"12\",\"types\":[\"street_number\"]},{\"longName\":\"Hlavn\\u00e1\",\"shortName\":\"Hlavn\\u00e1\",\"types\":[\"route\"]},{\"longName\":\"Ko\\u0161ice\",\"shortName\":\"KE\",\"types\":[\"locality\",\"political\"]},{\"longName\":\"Slovakia\",\"shortName\":\"SK\",\"types\":[\"country\",\"political\"]}]}"
+    },
+    {
+        "name": "details with a malformed photo",
+        "config": {},
+        "repeat": 1,
+        "call": {
+            "kind": "details",
+            "place": "place-1"
+        },
+        "responses": [
+            {
+                "body": "{\"displayName\":{\"text\":\"X\"},\"photos\":[{\"uri\":\"no name\"}]}"
+            }
+        ],
+        "requests": [
+            {
+                "method": "GET",
+                "url": "https://places.googleapis.com/v1/places/place-1?languageCode=en",
+                "headers": {
+                    "x-goog-api-key": "<KEY>",
+                    "x-goog-fieldmask": "id,displayName,formattedAddress,location,viewport,types,regularOpeningHours,photos"
+                },
+                "body": null
+            }
+        ],
+        "events": [
+            {
+                "event": "received",
+                "endpoint": "details",
+                "http_status": 200,
+                "google_status": null
+            }
+        ],
+        "malformed": true
+    },
+    {
+        "name": "autocomplete",
+        "config": {},
+        "repeat": 1,
+        "call": {
+            "kind": "autocomplete",
+            "input": "Café / Roma",
+            "language": "sk",
+            "types": [
+                "cafe",
+                "bakery"
+            ],
+            "bias": {
+                "circle": {
+                    "center": [
+                        48.1486,
+                        17.1077
+                    ],
+                    "radius": 2000
+                }
+            },
+            "restriction": {
+                "rectangle": {
+                    "low": [
+                        48,
+                        17
+                    ],
+                    "high": [
+                        48.3,
+                        17.3
+                    ]
+                }
+            },
+            "regions": [
+                "sk",
+                "cz"
+            ],
+            "origin": [
+                48.1486,
+                1.0e-5
+            ],
+            "session_token": "tok-1"
+        },
+        "responses": [
+            {
+                "body": "{\"suggestions\":[{\"placePrediction\":{\"placeId\":\"p1\",\"text\":{\"text\":\"Caf\\u00e9 Roma\"},\"structuredFormat\":{\"mainText\":{\"text\":\"Caf\\u00e9 Roma\"},\"secondaryText\":{\"text\":\"Bratislava\"}},\"types\":[\"cafe\"]}},{\"queryPrediction\":{\"text\":{\"text\":\"coffee near me\"}}},\"junk\",{\"placePrediction\":{\"placeId\":\"p2\",\"text\":{\"text\":\"Plain\"}}}]}"
+            }
+        ],
+        "requests": [
+            {
+                "method": "POST",
+                "url": "https://places.googleapis.com/v1/places:autocomplete",
+                "headers": {
+                    "content-type": "application/json",
+                    "x-goog-api-key": "<KEY>",
+                    "x-goog-fieldmask": "suggestions.placePrediction.placeId,suggestions.placePrediction.text,suggestions.placePrediction.structuredFormat,suggestions.placePrediction.types"
+                },
+                "body": "{\"input\":\"Caf\\u00e9 \\/ Roma\",\"languageCode\":\"sk\",\"includedPrimaryTypes\":[\"cafe\",\"bakery\"],\"locationBias\":{\"circle\":{\"center\":{\"latitude\":48.1486,\"longitude\":17.1077},\"radius\":2000}},\"locationRestriction\":{\"rectangle\":{\"low\":{\"latitude\":48,\"longitude\":17},\"high\":{\"latitude\":48.3,\"longitude\":17.3}}},\"includedRegionCodes\":[\"sk\",\"cz\"],\"origin\":{\"latitude\":48.1486,\"longitude\":1.0e-5},\"sessionToken\":\"tok-1\"}"
+            }
+        ],
+        "events": [
+            {
+                "event": "received",
+                "endpoint": "autocomplete",
+                "http_status": 200,
+                "google_status": null
+            }
+        ],
+        "result": "[{\"description\":\"Caf\\u00e9 Roma\",\"placeId\":\"p1\",\"types\":[\"cafe\"],\"mainText\":\"Caf\\u00e9 Roma\",\"secondaryText\":\"Bratislava\",\"raw\":{\"placeId\":\"p1\",\"text\":{\"text\":\"Caf\\u00e9 Roma\"},\"structuredFormat\":{\"mainText\":{\"text\":\"Caf\\u00e9 Roma\"},\"secondaryText\":{\"text\":\"Bratislava\"}},\"types\":[\"cafe\"]}},{\"description\":\"Plain\",\"placeId\":\"p2\",\"types\":[],\"mainText\":null,\"secondaryText\":null,\"raw\":{\"placeId\":\"p2\",\"text\":{\"text\":\"Plain\"}}}]"
+    },
+    {
+        "name": "autocomplete plain",
+        "config": {},
+        "repeat": 1,
+        "call": {
+            "kind": "autocomplete",
+            "input": "x"
+        },
+        "responses": [
+            {
+                "body": "[]"
+            }
+        ],
+        "requests": [
+            {
+                "method": "POST",
+                "url": "https://places.googleapis.com/v1/places:autocomplete",
+                "headers": {
+                    "content-type": "application/json",
+                    "x-goog-api-key": "<KEY>",
+                    "x-goog-fieldmask": "suggestions.placePrediction.placeId,suggestions.placePrediction.text,suggestions.placePrediction.structuredFormat,suggestions.placePrediction.types"
+                },
+                "body": "{\"input\":\"x\",\"languageCode\":\"en\"}"
+            }
+        ],
+        "events": [
+            {
+                "event": "received",
+                "endpoint": "autocomplete",
+                "http_status": 200,
+                "google_status": null
+            }
+        ],
+        "result": "[]"
+    },
+    {
+        "name": "autocomplete invalid key",
+        "config": {},
+        "repeat": 1,
+        "call": {
+            "kind": "autocomplete",
+            "input": "x"
+        },
+        "responses": [
+            {
+                "body": "{\"error\":{\"code\":400,\"message\":\"API key not valid. Please pass a valid API key.\",\"status\":\"INVALID_ARGUMENT\",\"details\":[{\"@type\":\"type.googleapis.com\\/google.rpc.ErrorInfo\",\"reason\":\"API_KEY_INVALID\",\"domain\":\"googleapis.com\",\"metadata\":{\"service\":\"places.googleapis.com\"}},{\"@type\":\"type.googleapis.com\\/google.rpc.LocalizedMessage\",\"locale\":\"en-US\",\"message\":\"API key not valid. Please pass a valid API key.\"}]}}",
+                "status": 400
+            }
+        ],
+        "requests": [
+            {
+                "method": "POST",
+                "url": "https://places.googleapis.com/v1/places:autocomplete",
+                "headers": {
+                    "content-type": "application/json",
+                    "x-goog-api-key": "<KEY>",
+                    "x-goog-fieldmask": "suggestions.placePrediction.placeId,suggestions.placePrediction.text,suggestions.placePrediction.structuredFormat,suggestions.placePrediction.types"
+                },
+                "body": "{\"input\":\"x\",\"languageCode\":\"en\"}"
+            }
+        ],
+        "events": [
+            {
+                "event": "failed",
+                "endpoint": "autocomplete",
+                "http_status": 400,
+                "google_status": "INVALID_ARGUMENT",
+                "message": "API key not valid. Please pass a valid API key."
+            }
+        ],
+        "error": {
+            "message": "Places API request failed. Response: {\"error\":{\"code\":400,\"message\":\"API key not valid. Please pass a valid API key.\",\"status\":\"INVALID_ARGUMENT\",\"details\":[{\"@type\":\"type.googleapis.com\\/google.rpc.ErrorInfo\",\"reason\":\"API_KEY_INVALID\",\"domain\":\"googleapis.com\",\"metadata\":{\"service\":\"places.googleapis.com\"}},{\"@type\":\"type.googleapis.com\\/google.rpc.LocalizedMessage\",\"locale\":\"en-US\",\"message\":\"API key not valid. Please pass a valid API key.\"}]}}",
+            "code": 400,
+            "google_status": "INVALID_ARGUMENT",
+            "google_reason": "API_KEY_INVALID",
+            "google_error_message": "API key not valid. Please pass a valid API key.",
+            "rate_limited": false,
+            "denied": true,
+            "unreachable": false,
+            "invalid_request": false
+        }
+    },
+    {
+        "name": "autocomplete too many types",
+        "config": {},
+        "repeat": 1,
+        "call": {
+            "kind": "autocomplete",
+            "input": "x",
+            "types": [
+                "a",
+                "b",
+                "c",
+                "d",
+                "e",
+                "f"
+            ]
+        },
+        "responses": [],
+        "requests": [],
+        "events": [],
+        "error": {
+            "message": "A maximum of 5 primary types may be requested.",
+            "code": 0,
+            "google_status": null,
+            "google_reason": null,
+            "google_error_message": null,
+            "rate_limited": false,
+            "denied": false,
+            "unreachable": false,
+            "invalid_request": false
+        }
+    },
+    {
+        "name": "autocomplete too many regions",
+        "config": {},
+        "repeat": 1,
+        "call": {
+            "kind": "autocomplete",
+            "input": "x",
+            "regions": [
+                "sk",
+                "sk",
+                "sk",
+                "sk",
+                "sk",
+                "sk",
+                "sk",
+                "sk",
+                "sk",
+                "sk",
+                "sk",
+                "sk",
+                "sk",
+                "sk",
+                "sk",
+                "sk"
+            ]
+        },
+        "responses": [],
+        "requests": [],
+        "events": [],
+        "error": {
+            "message": "A maximum of 15 region codes may be requested.",
+            "code": 0,
+            "google_status": null,
+            "google_reason": null,
+            "google_error_message": null,
+            "rate_limited": false,
+            "denied": false,
+            "unreachable": false,
+            "invalid_request": false
+        }
+    },
+    {
+        "name": "reverse geocode",
+        "config": {},
+        "repeat": 1,
+        "call": {
+            "kind": "geocode",
+            "location": [
+                48.7208,
+                21.2575
+            ],
+            "result_types": [
+                "street_address",
+                "route"
+            ],
+            "location_types": [
+                "ROOFTOP"
+            ],
+            "language": "sk"
+        },
+        "responses": [
+            {
+                "body": "{\"status\":\"OK\",\"results\":[{\"formatted_address\":\"Hlavn\\u00e1 12, 040 01 Ko\\u0161ice, Slovakia\",\"place_id\":\"geo-1\",\"geometry\":{\"location\":{\"lat\":48.7208,\"lng\":21.2575},\"viewport\":{\"northeast\":{\"lat\":48.73,\"lng\":21.27},\"southwest\":{\"lat\":48.71,\"lng\":21.25}}},\"types\":[\"street_address\"],\"address_components\":[{\"long_name\":\"12\",\"short_name\":\"12\",\"types\":[\"street_number\"]},{\"long_name\":\"Hlavn\\u00e1\",\"short_name\":\"Hlavn\\u00e1\",\"types\":[\"route\"]},{\"long_name\":\"Ko\\u0161ice\",\"short_name\":\"KE\",\"types\":[\"locality\",\"political\"]},{\"long_name\":\"040 01\",\"short_name\":\"040 01\",\"types\":[\"postal_code\"]},{\"long_name\":\"Slovakia\",\"short_name\":\"SK\",\"types\":[\"country\",\"political\"]}]},\"junk\"]}"
+            }
+        ],
+        "requests": [
+            {
+                "method": "GET",
+                "url": "https://maps.googleapis.com/maps/api/geocode/json?key=<KEY>&latlng=48.7208%2C21.2575&language=sk&result_type=street_address%7Croute&location_type=ROOFTOP",
+                "headers": [],
+                "body": null
+            }
+        ],
+        "events": [
+            {
+                "event": "received",
+                "endpoint": "geocode",
+                "http_status": 200,
+                "google_status": "OK"
+            }
+        ],
+        "result": "[{\"address\":\"Hlavn\\u00e1 12, 040 01 Ko\\u0161ice, Slovakia\",\"placeId\":\"geo-1\",\"geometry\":{\"location\":{\"latitude\":48.7208,\"longitude\":21.2575},\"viewportNorthEast\":{\"latitude\":48.73,\"longitude\":21.27},\"viewportSouthWest\":{\"latitude\":48.71,\"longitude\":21.25}},\"types\":[\"street_address\"],\"components\":[{\"longName\":\"12\",\"shortName\":\"12\",\"types\":[\"street_number\"]},{\"longName\":\"Hlavn\\u00e1\",\"shortName\":\"Hlavn\\u00e1\",\"types\":[\"route\"]},{\"longName\":\"Ko\\u0161ice\",\"shortName\":\"KE\",\"types\":[\"locality\",\"political\"]},{\"longName\":\"040 01\",\"shortName\":\"040 01\",\"types\":[\"postal_code\"]},{\"longName\":\"Slovakia\",\"shortName\":\"SK\",\"types\":[\"country\",\"political\"]}]}]"
+    },
+    {
+        "name": "reverse geocode tiny coordinates",
+        "config": {},
+        "repeat": 1,
+        "call": {
+            "kind": "geocode",
+            "location": [
+                1.0e-5,
+                -0
+            ]
+        },
+        "responses": [
+            {
+                "body": "{\"status\":\"ZERO_RESULTS\",\"results\":[]}"
+            }
+        ],
+        "requests": [
+            {
+                "method": "GET",
+                "url": "https://maps.googleapis.com/maps/api/geocode/json?key=<KEY>&latlng=0.00001%2C0&language=en",
+                "headers": [],
+                "body": null
+            }
+        ],
+        "events": [
+            {
+                "event": "received",
+                "endpoint": "geocode",
+                "http_status": 200,
+                "google_status": "ZERO_RESULTS"
+            }
+        ],
+        "result": "[]"
+    },
+    {
+        "name": "reverse geocode denied at 200",
+        "config": {},
+        "repeat": 1,
+        "call": {
+            "kind": "geocode",
+            "location": [
+                1,
+                2
+            ]
+        },
+        "responses": [
+            {
+                "body": "{\"error_message\":\"The provided API key is invalid. \",\"results\":[],\"status\":\"REQUEST_DENIED\"}"
+            }
+        ],
+        "requests": [
+            {
+                "method": "GET",
+                "url": "https://maps.googleapis.com/maps/api/geocode/json?key=<KEY>&latlng=1%2C2&language=en",
+                "headers": [],
+                "body": null
+            }
+        ],
+        "events": [
+            {
+                "event": "failed",
+                "endpoint": "geocode",
+                "http_status": 200,
+                "google_status": "REQUEST_DENIED",
+                "message": "The provided API key is invalid. "
+            }
+        ],
+        "error": {
+            "message": "Places API request failed. Response: {\"error_message\":\"The provided API key is invalid. \",\"results\":[],\"status\":\"REQUEST_DENIED\"}",
+            "code": 200,
+            "google_status": "REQUEST_DENIED",
+            "google_reason": null,
+            "google_error_message": "The provided API key is invalid. ",
+            "rate_limited": false,
+            "denied": true,
+            "unreachable": false,
+            "invalid_request": false
+        }
+    },
+    {
+        "name": "reverse geocode over daily limit",
+        "config": {},
+        "repeat": 1,
+        "call": {
+            "kind": "geocode",
+            "location": [
+                1,
+                2
+            ]
+        },
+        "responses": [
+            {
+                "body": "{\"status\":\"OVER_DAILY_LIMIT\",\"error_message\":\"quota\",\"results\":[]}"
+            }
+        ],
+        "requests": [
+            {
+                "method": "GET",
+                "url": "https://maps.googleapis.com/maps/api/geocode/json?key=<KEY>&latlng=1%2C2&language=en",
+                "headers": [],
+                "body": null
+            }
+        ],
+        "events": [
+            {
+                "event": "failed",
+                "endpoint": "geocode",
+                "http_status": 200,
+                "google_status": "OVER_DAILY_LIMIT",
+                "message": "quota"
+            }
+        ],
+        "error": {
+            "message": "Places API request failed. Response: {\"status\":\"OVER_DAILY_LIMIT\",\"error_message\":\"quota\",\"results\":[]}",
+            "code": 200,
+            "google_status": "OVER_DAILY_LIMIT",
+            "google_reason": null,
+            "google_error_message": "quota",
+            "rate_limited": false,
+            "denied": true,
+            "unreachable": false,
+            "invalid_request": false
+        }
+    },
+    {
+        "name": "reverse geocode over query limit",
+        "config": {},
+        "repeat": 1,
+        "call": {
+            "kind": "geocode",
+            "location": [
+                1,
+                2
+            ]
+        },
+        "responses": [
+            {
+                "body": "{\"status\":\"OVER_QUERY_LIMIT\"}",
+                "status": 429
+            }
+        ],
+        "requests": [
+            {
+                "method": "GET",
+                "url": "https://maps.googleapis.com/maps/api/geocode/json?key=<KEY>&latlng=1%2C2&language=en",
+                "headers": [],
+                "body": null
+            }
+        ],
+        "events": [
+            {
+                "event": "failed",
+                "endpoint": "geocode",
+                "http_status": 429,
+                "google_status": "OVER_QUERY_LIMIT",
+                "message": ""
+            }
+        ],
+        "error": {
+            "message": "Places API request failed. Response: {\"status\":\"OVER_QUERY_LIMIT\"}",
+            "code": 429,
+            "google_status": "OVER_QUERY_LIMIT",
+            "google_reason": null,
+            "google_error_message": null,
+            "rate_limited": true,
+            "denied": false,
+            "unreachable": false,
+            "invalid_request": false
+        }
+    },
+    {
+        "name": "forward geocode",
+        "config": {},
+        "repeat": 1,
+        "call": {
+            "kind": "geocode_address",
+            "address": "Hlavná 12, Košice & co",
+            "language": "sk",
+            "region": "sk",
+            "components": [
+                "country:SK",
+                "postal_code:040 01"
+            ]
+        },
+        "responses": [
+            {
+                "body": "{\"status\":\"OK\",\"results\":[{\"formatted_address\":\"Hlavn\\u00e1 12, 040 01 Ko\\u0161ice, Slovakia\",\"place_id\":\"geo-1\",\"geometry\":{\"location\":{\"lat\":48.7208,\"lng\":21.2575},\"viewport\":{\"northeast\":{\"lat\":48.73,\"lng\":21.27},\"southwest\":{\"lat\":48.71,\"lng\":21.25}}},\"types\":[\"street_address\"],\"address_components\":[{\"long_name\":\"12\",\"short_name\":\"12\",\"types\":[\"street_number\"]},{\"long_name\":\"Hlavn\\u00e1\",\"short_name\":\"Hlavn\\u00e1\",\"types\":[\"route\"]},{\"long_name\":\"Ko\\u0161ice\",\"short_name\":\"KE\",\"types\":[\"locality\",\"political\"]},{\"long_name\":\"040 01\",\"short_name\":\"040 01\",\"types\":[\"postal_code\"]},{\"long_name\":\"Slovakia\",\"short_name\":\"SK\",\"types\":[\"country\",\"political\"]}]}]}"
+            }
+        ],
+        "requests": [
+            {
+                "method": "GET",
+                "url": "https://maps.googleapis.com/maps/api/geocode/json?key=<KEY>&address=Hlavn%C3%A1%2012%2C%20Ko%C5%A1ice%20%26%20co&language=sk&region=sk&components=country%3ASK%7Cpostal_code%3A040%2001",
+                "headers": [],
+                "body": null
+            }
+        ],
+        "events": [
+            {
+                "event": "received",
+                "endpoint": "geocodeAddress",
+                "http_status": 200,
+                "google_status": "OK"
+            }
+        ],
+        "result": "[{\"address\":\"Hlavn\\u00e1 12, 040 01 Ko\\u0161ice, Slovakia\",\"placeId\":\"geo-1\",\"geometry\":{\"location\":{\"latitude\":48.7208,\"longitude\":21.2575},\"viewportNorthEast\":{\"latitude\":48.73,\"longitude\":21.27},\"viewportSouthWest\":{\"latitude\":48.71,\"longitude\":21.25}},\"types\":[\"street_address\"],\"components\":[{\"longName\":\"12\",\"shortName\":\"12\",\"types\":[\"street_number\"]},{\"longName\":\"Hlavn\\u00e1\",\"shortName\":\"Hlavn\\u00e1\",\"types\":[\"route\"]},{\"longName\":\"Ko\\u0161ice\",\"shortName\":\"KE\",\"types\":[\"locality\",\"political\"]},{\"longName\":\"040 01\",\"shortName\":\"040 01\",\"types\":[\"postal_code\"]},{\"longName\":\"Slovakia\",\"shortName\":\"SK\",\"types\":[\"country\",\"political\"]}]}]"
+    },
+    {
+        "name": "forward geocode cached",
+        "config": {
+            "cache.enabled": true
+        },
+        "repeat": 2,
+        "call": {
+            "kind": "geocode_address",
+            "address": "Bratislava"
+        },
+        "responses": [
+            {
+                "body": "{\"status\":\"OK\",\"results\":[{\"formatted_address\":\"Hlavn\\u00e1 12, 040 01 Ko\\u0161ice, Slovakia\",\"place_id\":\"geo-1\",\"geometry\":{\"location\":{\"lat\":48.7208,\"lng\":21.2575},\"viewport\":{\"northeast\":{\"lat\":48.73,\"lng\":21.27},\"southwest\":{\"lat\":48.71,\"lng\":21.25}}},\"types\":[\"street_address\"],\"address_components\":[{\"long_name\":\"12\",\"short_name\":\"12\",\"types\":[\"street_number\"]},{\"long_name\":\"Hlavn\\u00e1\",\"short_name\":\"Hlavn\\u00e1\",\"types\":[\"route\"]},{\"long_name\":\"Ko\\u0161ice\",\"short_name\":\"KE\",\"types\":[\"locality\",\"political\"]},{\"long_name\":\"040 01\",\"short_name\":\"040 01\",\"types\":[\"postal_code\"]},{\"long_name\":\"Slovakia\",\"short_name\":\"SK\",\"types\":[\"country\",\"political\"]}]}]}"
+            }
+        ],
+        "requests": [
+            {
+                "method": "GET",
+                "url": "https://maps.googleapis.com/maps/api/geocode/json?key=<KEY>&address=Bratislava&language=en",
+                "headers": [],
+                "body": null
+            }
+        ],
+        "events": [
+            {
+                "event": "received",
+                "endpoint": "geocodeAddress",
+                "http_status": 200,
+                "google_status": "OK"
+            }
+        ],
+        "result": "[{\"address\":\"Hlavn\\u00e1 12, 040 01 Ko\\u0161ice, Slovakia\",\"placeId\":\"geo-1\",\"geometry\":{\"location\":{\"latitude\":48.7208,\"longitude\":21.2575},\"viewportNorthEast\":{\"latitude\":48.73,\"longitude\":21.27},\"viewportSouthWest\":{\"latitude\":48.71,\"longitude\":21.25}},\"types\":[\"street_address\"],\"components\":[{\"longName\":\"12\",\"shortName\":\"12\",\"types\":[\"street_number\"]},{\"longName\":\"Hlavn\\u00e1\",\"shortName\":\"Hlavn\\u00e1\",\"types\":[\"route\"]},{\"longName\":\"Ko\\u0161ice\",\"shortName\":\"KE\",\"types\":[\"locality\",\"political\"]},{\"longName\":\"040 01\",\"shortName\":\"040 01\",\"types\":[\"postal_code\"]},{\"longName\":\"Slovakia\",\"shortName\":\"SK\",\"types\":[\"country\",\"political\"]}]}]"
+    },
+    {
+        "name": "forward geocode invalid request",
+        "config": {},
+        "repeat": 1,
+        "call": {
+            "kind": "geocode_address",
+            "address": ""
+        },
+        "responses": [
+            {
+                "body": "{\"status\":\"INVALID_REQUEST\"}"
+            }
+        ],
+        "requests": [
+            {
+                "method": "GET",
+                "url": "https://maps.googleapis.com/maps/api/geocode/json?key=<KEY>&address=&language=en",
+                "headers": [],
+                "body": null
+            }
+        ],
+        "events": [
+            {
+                "event": "failed",
+                "endpoint": "geocodeAddress",
+                "http_status": 200,
+                "google_status": "INVALID_REQUEST",
+                "message": ""
+            }
+        ],
+        "error": {
+            "message": "Places API request failed. Response: {\"status\":\"INVALID_REQUEST\"}",
+            "code": 200,
+            "google_status": "INVALID_REQUEST",
+            "google_reason": null,
+            "google_error_message": null,
+            "rate_limited": false,
+            "denied": false,
+            "unreachable": false,
+            "invalid_request": true
+        }
+    },
+    {
+        "name": "forward geocode echoes the key",
+        "config": {},
+        "repeat": 1,
+        "call": {
+            "kind": "geocode_address",
+            "address": "x"
+        },
+        "responses": [
+            {
+                "body": "{\"status\":\"REQUEST_DENIED\",\"error_message\":\"The provided API key GoogleApiKey is invalid.\"}"
+            }
+        ],
+        "requests": [
+            {
+                "method": "GET",
+                "url": "https://maps.googleapis.com/maps/api/geocode/json?key=<KEY>&address=x&language=en",
+                "headers": [],
+                "body": null
+            }
+        ],
+        "events": [
+            {
+                "event": "failed",
+                "endpoint": "geocodeAddress",
+                "http_status": 200,
+                "google_status": "REQUEST_DENIED",
+                "message": "The provided API key ********iKey is invalid."
+            }
+        ],
+        "error": {
+            "message": "Places API request failed. Response: {\"status\":\"REQUEST_DENIED\",\"error_message\":\"The provided API key ********iKey is invalid.\"}",
+            "code": 200,
+            "google_status": "REQUEST_DENIED",
+            "google_reason": null,
+            "google_error_message": "The provided API key ********iKey is invalid.",
+            "rate_limited": false,
+            "denied": true,
+            "unreachable": false,
+            "invalid_request": false
+        }
+    },
+    {
+        "name": "forward geocode not json",
+        "config": {},
+        "repeat": 1,
+        "call": {
+            "kind": "geocode_address",
+            "address": "x"
+        },
+        "responses": [
+            {
+                "status": 502,
+                "body": "<html>bad gateway</html>"
+            }
+        ],
+        "requests": [
+            {
+                "method": "GET",
+                "url": "https://maps.googleapis.com/maps/api/geocode/json?key=<KEY>&address=x&language=en",
+                "headers": [],
+                "body": null
+            }
+        ],
+        "events": [
+            {
+                "event": "failed",
+                "endpoint": "geocodeAddress",
+                "http_status": 502,
+                "google_status": null,
+                "message": ""
+            }
+        ],
+        "error": {
+            "message": "Places API request failed. Response: <html>bad gateway</html>",
+            "code": 502,
+            "google_status": null,
+            "google_reason": null,
+            "google_error_message": null,
+            "rate_limited": false,
+            "denied": false,
+            "unreachable": false,
+            "invalid_request": false
+        }
+    },
+    {
+        "name": "text search",
+        "config": {},
+        "repeat": 1,
+        "call": {
+            "kind": "text_search",
+            "text": "pizza \"in\" Bratislava",
+            "language": "sk",
+            "region": "sk",
+            "page_size": 10,
+            "included_type": "restaurant",
+            "open_now": true,
+            "min_rating": 4,
+            "price_levels": [
+                "PRICE_LEVEL_MODERATE"
+            ],
+            "bias": {
+                "circle": {
+                    "center": [
+                        48.1,
+                        17.1
+                    ],
+                    "radius": 500
+                }
+            },
+            "rank": "DISTANCE",
+            "page_token": "next-1"
+        },
+        "responses": [
+            {
+                "body": "{\"places\":[{\"id\":\"place-1\",\"displayName\":{\"text\":\"Somewhere\"},\"formattedAddress\":\"123 Main St\",\"types\":[\"home\"],\"location\":{\"latitude\":1,\"longitude\":2},\"viewport\":{\"high\":{\"latitude\":3,\"longitude\":4},\"low\":{\"latitude\":5,\"longitude\":6}},\"regularOpeningHours\":{\"openNow\":true,\"periods\":[{\"open\":{\"day\":1,\"hour\":10,\"minute\":0},\"close\":{\"day\":1,\"hour\":17,\"minute\":30}}]},\"photos\":[{\"name\":\"places\\/place-1\\/photos\\/abc\"}],\"primaryType\":\"cafe\",\"addressComponents\":[{\"longText\":\"12\",\"shortText\":\"12\",\"types\":[\"street_number\"]},{\"longText\":\"Hlavn\\u00e1\",\"types\":[\"route\"]},{\"longText\":\"Ko\\u0161ice\",\"shortText\":\"KE\",\"types\":[\"locality\",\"political\"]},{\"longText\":\"Slovakia\",\"shortText\":\"SK\",\"types\":[\"country\",\"political\"]}]},\"junk\",{\"id\":\"place-2\",\"displayName\":{\"text\":\"Other\"},\"formattedAddress\":\"123 Main St\",\"types\":[\"home\"],\"location\":{\"latitude\":1,\"longitude\":2},\"viewport\":{\"high\":{\"latitude\":3,\"longitude\":4},\"low\":{\"latitude\":5,\"longitude\":6}},\"regularOpeningHours\":{\"openNow\":true,\"periods\":[{\"open\":{\"day\":1,\"hour\":10,\"minute\":0},\"close\":{\"day\":1,\"hour\":17,\"minute\":30}}]},\"photos\":[{\"name\":\"places\\/place-1\\/photos\\/abc\"}],\"primaryType\":\"cafe\",\"addressComponents\":[{\"longText\":\"12\",\"shortText\":\"12\",\"types\":[\"street_number\"]},{\"longText\":\"Hlavn\\u00e1\",\"types\":[\"route\"]},{\"longText\":\"Ko\\u0161ice\",\"shortText\":\"KE\",\"types\":[\"locality\",\"political\"]},{\"longText\":\"Slovakia\",\"shortText\":\"SK\",\"types\":[\"country\",\"political\"]}]}]}"
+            }
+        ],
+        "requests": [
+            {
+                "method": "POST",
+                "url": "https://places.googleapis.com/v1/places:searchText",
+                "headers": {
+                    "content-type": "application/json",
+                    "x-goog-api-key": "<KEY>",
+                    "x-goog-fieldmask": "places.id,places.displayName,places.formattedAddress,places.location,places.viewport,places.types,places.regularOpeningHours,places.photos"
+                },
+                "body": "{\"textQuery\":\"pizza \\\"in\\\" Bratislava\",\"languageCode\":\"sk\",\"regionCode\":\"sk\",\"pageSize\":10,\"includedType\":\"restaurant\",\"openNow\":true,\"minRating\":4,\"priceLevels\":[\"PRICE_LEVEL_MODERATE\"],\"locationBias\":{\"circle\":{\"center\":{\"latitude\":48.1,\"longitude\":17.1},\"radius\":500}},\"rankPreference\":\"DISTANCE\",\"pageToken\":\"next-1\"}"
+            }
+        ],
+        "events": [
+            {
+                "event": "received",
+                "endpoint": "textSearch",
+                "http_status": 200,
+                "google_status": null
+            }
+        ],
+        "result": "[{\"name\":\"Somewhere\",\"id\":\"place-1\",\"formattedAddress\":\"123 Main St\",\"types\":[\"home\"],\"geometry\":{\"location\":{\"latitude\":1,\"longitude\":2},\"viewportNorthEast\":{\"latitude\":3,\"longitude\":4},\"viewportSouthWest\":{\"latitude\":5,\"longitude\":6}},\"openingHours\":{\"isOpen\":true,\"periods\":[{\"day\":1,\"from\":\"1000\",\"to\":\"1730\",\"openHour\":10,\"openMinute\":0,\"closeHour\":17,\"closeMinute\":30}]},\"photos\":[\"places\\/place-1\\/photos\\/abc\"],\"raw\":{\"id\":\"place-1\",\"displayName\":{\"text\":\"Somewhere\"},\"formattedAddress\":\"123 Main St\",\"types\":[\"home\"],\"location\":{\"latitude\":1,\"longitude\":2},\"viewport\":{\"high\":{\"latitude\":3,\"longitude\":4},\"low\":{\"latitude\":5,\"longitude\":6}},\"regularOpeningHours\":{\"openNow\":true,\"periods\":[{\"open\":{\"day\":1,\"hour\":10,\"minute\":0},\"close\":{\"day\":1,\"hour\":17,\"minute\":30}}]},\"photos\":[{\"name\":\"places\\/place-1\\/photos\\/abc\"}],\"primaryType\":\"cafe\",\"addressComponents\":[{\"longText\":\"12\",\"shortText\":\"12\",\"types\":[\"street_number\"]},{\"longText\":\"Hlavn\\u00e1\",\"types\":[\"route\"]},{\"longText\":\"Ko\\u0161ice\",\"shortText\":\"KE\",\"types\":[\"locality\",\"political\"]},{\"longText\":\"Slovakia\",\"shortText\":\"SK\",\"types\":[\"country\",\"political\"]}]},\"addressComponents\":[{\"longName\":\"12\",\"shortName\":\"12\",\"types\":[\"street_number\"]},{\"longName\":\"Hlavn\\u00e1\",\"shortName\":\"Hlavn\\u00e1\",\"types\":[\"route\"]},{\"longName\":\"Ko\\u0161ice\",\"shortName\":\"KE\",\"types\":[\"locality\",\"political\"]},{\"longName\":\"Slovakia\",\"shortName\":\"SK\",\"types\":[\"country\",\"political\"]}]},{\"name\":\"Other\",\"id\":\"place-2\",\"formattedAddress\":\"123 Main St\",\"types\":[\"home\"],\"geometry\":{\"location\":{\"latitude\":1,\"longitude\":2},\"viewportNorthEast\":{\"latitude\":3,\"longitude\":4},\"viewportSouthWest\":{\"latitude\":5,\"longitude\":6}},\"openingHours\":{\"isOpen\":true,\"periods\":[{\"day\":1,\"from\":\"1000\",\"to\":\"1730\",\"openHour\":10,\"openMinute\":0,\"closeHour\":17,\"closeMinute\":30}]},\"photos\":[\"places\\/place-1\\/photos\\/abc\"],\"raw\":{\"id\":\"place-2\",\"displayName\":{\"text\":\"Other\"},\"formattedAddress\":\"123 Main St\",\"types\":[\"home\"],\"location\":{\"latitude\":1,\"longitude\":2},\"viewport\":{\"high\":{\"latitude\":3,\"longitude\":4},\"low\":{\"latitude\":5,\"longitude\":6}},\"regularOpeningHours\":{\"openNow\":true,\"periods\":[{\"open\":{\"day\":1,\"hour\":10,\"minute\":0},\"close\":{\"day\":1,\"hour\":17,\"minute\":30}}]},\"photos\":[{\"name\":\"places\\/place-1\\/photos\\/abc\"}],\"primaryType\":\"cafe\",\"addressComponents\":[{\"longText\":\"12\",\"shortText\":\"12\",\"types\":[\"street_number\"]},{\"longText\":\"Hlavn\\u00e1\",\"types\":[\"route\"]},{\"longText\":\"Ko\\u0161ice\",\"shortText\":\"KE\",\"types\":[\"locality\",\"political\"]},{\"longText\":\"Slovakia\",\"shortText\":\"SK\",\"types\":[\"country\",\"political\"]}]},\"addressComponents\":[{\"longName\":\"12\",\"shortName\":\"12\",\"types\":[\"street_number\"]},{\"longName\":\"Hlavn\\u00e1\",\"shortName\":\"Hlavn\\u00e1\",\"types\":[\"route\"]},{\"longName\":\"Ko\\u0161ice\",\"shortName\":\"KE\",\"types\":[\"locality\",\"political\"]},{\"longName\":\"Slovakia\",\"shortName\":\"SK\",\"types\":[\"country\",\"political\"]}]}]"
+    },
+    {
+        "name": "text search minimal",
+        "config": {},
+        "repeat": 1,
+        "call": {
+            "kind": "text_search",
+            "text": "x",
+            "min_rating": 4.5,
+            "open_now": false
+        },
+        "responses": [
+            {
+                "body": "[]"
+            }
+        ],
+        "requests": [
+            {
+                "method": "POST",
+                "url": "https://places.googleapis.com/v1/places:searchText",
+                "headers": {
+                    "content-type": "application/json",
+                    "x-goog-api-key": "<KEY>",
+                    "x-goog-fieldmask": "places.id,places.displayName,places.formattedAddress,places.location,places.viewport,places.types,places.regularOpeningHours,places.photos"
+                },
+                "body": "{\"textQuery\":\"x\",\"languageCode\":\"en\",\"openNow\":false,\"minRating\":4.5}"
+            }
+        ],
+        "events": [
+            {
+                "event": "received",
+                "endpoint": "textSearch",
+                "http_status": 200,
+                "google_status": null
+            }
+        ],
+        "result": "[]"
+    },
+    {
+        "name": "text search cached",
+        "config": {
+            "cache.enabled": true
+        },
+        "repeat": 2,
+        "call": {
+            "kind": "text_search",
+            "text": "museums"
+        },
+        "responses": [
+            {
+                "body": "{\"places\":[{\"id\":\"place-1\",\"displayName\":{\"text\":\"Somewhere\"},\"formattedAddress\":\"123 Main St\",\"types\":[\"home\"],\"location\":{\"latitude\":1,\"longitude\":2},\"viewport\":{\"high\":{\"latitude\":3,\"longitude\":4},\"low\":{\"latitude\":5,\"longitude\":6}},\"regularOpeningHours\":{\"openNow\":true,\"periods\":[{\"open\":{\"day\":1,\"hour\":10,\"minute\":0},\"close\":{\"day\":1,\"hour\":17,\"minute\":30}}]},\"photos\":[{\"name\":\"places\\/place-1\\/photos\\/abc\"}],\"primaryType\":\"cafe\",\"addressComponents\":[{\"longText\":\"12\",\"shortText\":\"12\",\"types\":[\"street_number\"]},{\"longText\":\"Hlavn\\u00e1\",\"types\":[\"route\"]},{\"longText\":\"Ko\\u0161ice\",\"shortText\":\"KE\",\"types\":[\"locality\",\"political\"]},{\"longText\":\"Slovakia\",\"shortText\":\"SK\",\"types\":[\"country\",\"political\"]}]}]}"
+            }
+        ],
+        "requests": [
+            {
+                "method": "POST",
+                "url": "https://places.googleapis.com/v1/places:searchText",
+                "headers": {
+                    "content-type": "application/json",
+                    "x-goog-api-key": "<KEY>",
+                    "x-goog-fieldmask": "places.id,places.displayName,places.formattedAddress,places.location,places.viewport,places.types,places.regularOpeningHours,places.photos"
+                },
+                "body": "{\"textQuery\":\"museums\",\"languageCode\":\"en\"}"
+            }
+        ],
+        "events": [
+            {
+                "event": "received",
+                "endpoint": "textSearch",
+                "http_status": 200,
+                "google_status": null
+            }
+        ],
+        "result": "[{\"name\":\"Somewhere\",\"id\":\"place-1\",\"formattedAddress\":\"123 Main St\",\"types\":[\"home\"],\"geometry\":{\"location\":{\"latitude\":1,\"longitude\":2},\"viewportNorthEast\":{\"latitude\":3,\"longitude\":4},\"viewportSouthWest\":{\"latitude\":5,\"longitude\":6}},\"openingHours\":{\"isOpen\":true,\"periods\":[{\"day\":1,\"from\":\"1000\",\"to\":\"1730\",\"openHour\":10,\"openMinute\":0,\"closeHour\":17,\"closeMinute\":30}]},\"photos\":[\"places\\/place-1\\/photos\\/abc\"],\"raw\":{\"id\":\"place-1\",\"displayName\":{\"text\":\"Somewhere\"},\"formattedAddress\":\"123 Main St\",\"types\":[\"home\"],\"location\":{\"latitude\":1,\"longitude\":2},\"viewport\":{\"high\":{\"latitude\":3,\"longitude\":4},\"low\":{\"latitude\":5,\"longitude\":6}},\"regularOpeningHours\":{\"openNow\":true,\"periods\":[{\"open\":{\"day\":1,\"hour\":10,\"minute\":0},\"close\":{\"day\":1,\"hour\":17,\"minute\":30}}]},\"photos\":[{\"name\":\"places\\/place-1\\/photos\\/abc\"}],\"primaryType\":\"cafe\",\"addressComponents\":[{\"longText\":\"12\",\"shortText\":\"12\",\"types\":[\"street_number\"]},{\"longText\":\"Hlavn\\u00e1\",\"types\":[\"route\"]},{\"longText\":\"Ko\\u0161ice\",\"shortText\":\"KE\",\"types\":[\"locality\",\"political\"]},{\"longText\":\"Slovakia\",\"shortText\":\"SK\",\"types\":[\"country\",\"political\"]}]},\"addressComponents\":[{\"longName\":\"12\",\"shortName\":\"12\",\"types\":[\"street_number\"]},{\"longName\":\"Hlavn\\u00e1\",\"shortName\":\"Hlavn\\u00e1\",\"types\":[\"route\"]},{\"longName\":\"Ko\\u0161ice\",\"shortName\":\"KE\",\"types\":[\"locality\",\"political\"]},{\"longName\":\"Slovakia\",\"shortName\":\"SK\",\"types\":[\"country\",\"political\"]}]}]"
+    },
+    {
+        "name": "text search paginated",
+        "config": {},
+        "repeat": 1,
+        "call": {
+            "kind": "text_search_all",
+            "text": "museums"
+        },
+        "responses": [
+            {
+                "body": "{\"places\":[{\"id\":\"a\",\"displayName\":{\"text\":\"Page 1\"},\"formattedAddress\":\"123 Main St\",\"types\":[\"home\"],\"location\":{\"latitude\":1,\"longitude\":2},\"viewport\":{\"high\":{\"latitude\":3,\"longitude\":4},\"low\":{\"latitude\":5,\"longitude\":6}},\"regularOpeningHours\":{\"openNow\":true,\"periods\":[{\"open\":{\"day\":1,\"hour\":10,\"minute\":0},\"close\":{\"day\":1,\"hour\":17,\"minute\":30}}]},\"photos\":[{\"name\":\"places\\/place-1\\/photos\\/abc\"}],\"primaryType\":\"cafe\",\"addressComponents\":[{\"longText\":\"12\",\"shortText\":\"12\",\"types\":[\"street_number\"]},{\"longText\":\"Hlavn\\u00e1\",\"types\":[\"route\"]},{\"longText\":\"Ko\\u0161ice\",\"shortText\":\"KE\",\"types\":[\"locality\",\"political\"]},{\"longText\":\"Slovakia\",\"shortText\":\"SK\",\"types\":[\"country\",\"political\"]}]}],\"nextPageToken\":\"token-2\"}"
+            },
+            {
+                "body": "{\"places\":[{\"id\":\"b\",\"displayName\":{\"text\":\"Page 2\"},\"formattedAddress\":\"123 Main St\",\"types\":[\"home\"],\"location\":{\"latitude\":1,\"longitude\":2},\"viewport\":{\"high\":{\"latitude\":3,\"longitude\":4},\"low\":{\"latitude\":5,\"longitude\":6}},\"regularOpeningHours\":{\"openNow\":true,\"periods\":[{\"open\":{\"day\":1,\"hour\":10,\"minute\":0},\"close\":{\"day\":1,\"hour\":17,\"minute\":30}}]},\"photos\":[{\"name\":\"places\\/place-1\\/photos\\/abc\"}],\"primaryType\":\"cafe\",\"addressComponents\":[{\"longText\":\"12\",\"shortText\":\"12\",\"types\":[\"street_number\"]},{\"longText\":\"Hlavn\\u00e1\",\"types\":[\"route\"]},{\"longText\":\"Ko\\u0161ice\",\"shortText\":\"KE\",\"types\":[\"locality\",\"political\"]},{\"longText\":\"Slovakia\",\"shortText\":\"SK\",\"types\":[\"country\",\"political\"]}]}],\"nextPageToken\":\"token-3\"}"
+            },
+            {
+                "body": "{\"places\":[{\"id\":\"c\",\"displayName\":{\"text\":\"Page 3\"},\"formattedAddress\":\"123 Main St\",\"types\":[\"home\"],\"location\":{\"latitude\":1,\"longitude\":2},\"viewport\":{\"high\":{\"latitude\":3,\"longitude\":4},\"low\":{\"latitude\":5,\"longitude\":6}},\"regularOpeningHours\":{\"openNow\":true,\"periods\":[{\"open\":{\"day\":1,\"hour\":10,\"minute\":0},\"close\":{\"day\":1,\"hour\":17,\"minute\":30}}]},\"photos\":[{\"name\":\"places\\/place-1\\/photos\\/abc\"}],\"primaryType\":\"cafe\",\"addressComponents\":[{\"longText\":\"12\",\"shortText\":\"12\",\"types\":[\"street_number\"]},{\"longText\":\"Hlavn\\u00e1\",\"types\":[\"route\"]},{\"longText\":\"Ko\\u0161ice\",\"shortText\":\"KE\",\"types\":[\"locality\",\"political\"]},{\"longText\":\"Slovakia\",\"shortText\":\"SK\",\"types\":[\"country\",\"political\"]}]}],\"nextPageToken\":\"\"}"
+            }
+        ],
+        "requests": [
+            {
+                "method": "POST",
+                "url": "https://places.googleapis.com/v1/places:searchText",
+                "headers": {
+                    "content-type": "application/json",
+                    "x-goog-api-key": "<KEY>",
+                    "x-goog-fieldmask": "places.id,places.displayName,places.formattedAddress,places.location,places.viewport,places.types,places.regularOpeningHours,places.photos,nextPageToken"
+                },
+                "body": "{\"textQuery\":\"museums\",\"languageCode\":\"en\"}"
+            },
+            {
+                "method": "POST",
+                "url": "https://places.googleapis.com/v1/places:searchText",
+                "headers": {
+                    "content-type": "application/json",
+                    "x-goog-api-key": "<KEY>",
+                    "x-goog-fieldmask": "places.id,places.displayName,places.formattedAddress,places.location,places.viewport,places.types,places.regularOpeningHours,places.photos,nextPageToken"
+                },
+                "body": "{\"textQuery\":\"museums\",\"languageCode\":\"en\",\"pageToken\":\"token-2\"}"
+            },
+            {
+                "method": "POST",
+                "url": "https://places.googleapis.com/v1/places:searchText",
+                "headers": {
+                    "content-type": "application/json",
+                    "x-goog-api-key": "<KEY>",
+                    "x-goog-fieldmask": "places.id,places.displayName,places.formattedAddress,places.location,places.viewport,places.types,places.regularOpeningHours,places.photos,nextPageToken"
+                },
+                "body": "{\"textQuery\":\"museums\",\"languageCode\":\"en\",\"pageToken\":\"token-3\"}"
+            }
+        ],
+        "events": [
+            {
+                "event": "received",
+                "endpoint": "textSearch",
+                "http_status": 200,
+                "google_status": null
+            },
+            {
+                "event": "received",
+                "endpoint": "textSearch",
+                "http_status": 200,
+                "google_status": null
+            },
+            {
+                "event": "received",
+                "endpoint": "textSearch",
+                "http_status": 200,
+                "google_status": null
+            }
+        ],
+        "result": "[{\"name\":\"Page 1\",\"id\":\"a\",\"formattedAddress\":\"123 Main St\",\"types\":[\"home\"],\"geometry\":{\"location\":{\"latitude\":1,\"longitude\":2},\"viewportNorthEast\":{\"latitude\":3,\"longitude\":4},\"viewportSouthWest\":{\"latitude\":5,\"longitude\":6}},\"openingHours\":{\"isOpen\":true,\"periods\":[{\"day\":1,\"from\":\"1000\",\"to\":\"1730\",\"openHour\":10,\"openMinute\":0,\"closeHour\":17,\"closeMinute\":30}]},\"photos\":[\"places\\/place-1\\/photos\\/abc\"],\"raw\":{\"id\":\"a\",\"displayName\":{\"text\":\"Page 1\"},\"formattedAddress\":\"123 Main St\",\"types\":[\"home\"],\"location\":{\"latitude\":1,\"longitude\":2},\"viewport\":{\"high\":{\"latitude\":3,\"longitude\":4},\"low\":{\"latitude\":5,\"longitude\":6}},\"regularOpeningHours\":{\"openNow\":true,\"periods\":[{\"open\":{\"day\":1,\"hour\":10,\"minute\":0},\"close\":{\"day\":1,\"hour\":17,\"minute\":30}}]},\"photos\":[{\"name\":\"places\\/place-1\\/photos\\/abc\"}],\"primaryType\":\"cafe\",\"addressComponents\":[{\"longText\":\"12\",\"shortText\":\"12\",\"types\":[\"street_number\"]},{\"longText\":\"Hlavn\\u00e1\",\"types\":[\"route\"]},{\"longText\":\"Ko\\u0161ice\",\"shortText\":\"KE\",\"types\":[\"locality\",\"political\"]},{\"longText\":\"Slovakia\",\"shortText\":\"SK\",\"types\":[\"country\",\"political\"]}]},\"addressComponents\":[{\"longName\":\"12\",\"shortName\":\"12\",\"types\":[\"street_number\"]},{\"longName\":\"Hlavn\\u00e1\",\"shortName\":\"Hlavn\\u00e1\",\"types\":[\"route\"]},{\"longName\":\"Ko\\u0161ice\",\"shortName\":\"KE\",\"types\":[\"locality\",\"political\"]},{\"longName\":\"Slovakia\",\"shortName\":\"SK\",\"types\":[\"country\",\"political\"]}]},{\"name\":\"Page 2\",\"id\":\"b\",\"formattedAddress\":\"123 Main St\",\"types\":[\"home\"],\"geometry\":{\"location\":{\"latitude\":1,\"longitude\":2},\"viewportNorthEast\":{\"latitude\":3,\"longitude\":4},\"viewportSouthWest\":{\"latitude\":5,\"longitude\":6}},\"openingHours\":{\"isOpen\":true,\"periods\":[{\"day\":1,\"from\":\"1000\",\"to\":\"1730\",\"openHour\":10,\"openMinute\":0,\"closeHour\":17,\"closeMinute\":30}]},\"photos\":[\"places\\/place-1\\/photos\\/abc\"],\"raw\":{\"id\":\"b\",\"displayName\":{\"text\":\"Page 2\"},\"formattedAddress\":\"123 Main St\",\"types\":[\"home\"],\"location\":{\"latitude\":1,\"longitude\":2},\"viewport\":{\"high\":{\"latitude\":3,\"longitude\":4},\"low\":{\"latitude\":5,\"longitude\":6}},\"regularOpeningHours\":{\"openNow\":true,\"periods\":[{\"open\":{\"day\":1,\"hour\":10,\"minute\":0},\"close\":{\"day\":1,\"hour\":17,\"minute\":30}}]},\"photos\":[{\"name\":\"places\\/place-1\\/photos\\/abc\"}],\"primaryType\":\"cafe\",\"addressComponents\":[{\"longText\":\"12\",\"shortText\":\"12\",\"types\":[\"street_number\"]},{\"longText\":\"Hlavn\\u00e1\",\"types\":[\"route\"]},{\"longText\":\"Ko\\u0161ice\",\"shortText\":\"KE\",\"types\":[\"locality\",\"political\"]},{\"longText\":\"Slovakia\",\"shortText\":\"SK\",\"types\":[\"country\",\"political\"]}]},\"addressComponents\":[{\"longName\":\"12\",\"shortName\":\"12\",\"types\":[\"street_number\"]},{\"longName\":\"Hlavn\\u00e1\",\"shortName\":\"Hlavn\\u00e1\",\"types\":[\"route\"]},{\"longName\":\"Ko\\u0161ice\",\"shortName\":\"KE\",\"types\":[\"locality\",\"political\"]},{\"longName\":\"Slovakia\",\"shortName\":\"SK\",\"types\":[\"country\",\"political\"]}]},{\"name\":\"Page 3\",\"id\":\"c\",\"formattedAddress\":\"123 Main St\",\"types\":[\"home\"],\"geometry\":{\"location\":{\"latitude\":1,\"longitude\":2},\"viewportNorthEast\":{\"latitude\":3,\"longitude\":4},\"viewportSouthWest\":{\"latitude\":5,\"longitude\":6}},\"openingHours\":{\"isOpen\":true,\"periods\":[{\"day\":1,\"from\":\"1000\",\"to\":\"1730\",\"openHour\":10,\"openMinute\":0,\"closeHour\":17,\"closeMinute\":30}]},\"photos\":[\"places\\/place-1\\/photos\\/abc\"],\"raw\":{\"id\":\"c\",\"displayName\":{\"text\":\"Page 3\"},\"formattedAddress\":\"123 Main St\",\"types\":[\"home\"],\"location\":{\"latitude\":1,\"longitude\":2},\"viewport\":{\"high\":{\"latitude\":3,\"longitude\":4},\"low\":{\"latitude\":5,\"longitude\":6}},\"regularOpeningHours\":{\"openNow\":true,\"periods\":[{\"open\":{\"day\":1,\"hour\":10,\"minute\":0},\"close\":{\"day\":1,\"hour\":17,\"minute\":30}}]},\"photos\":[{\"name\":\"places\\/place-1\\/photos\\/abc\"}],\"primaryType\":\"cafe\",\"addressComponents\":[{\"longText\":\"12\",\"shortText\":\"12\",\"types\":[\"street_number\"]},{\"longText\":\"Hlavn\\u00e1\",\"types\":[\"route\"]},{\"longText\":\"Ko\\u0161ice\",\"shortText\":\"KE\",\"types\":[\"locality\",\"political\"]},{\"longText\":\"Slovakia\",\"shortText\":\"SK\",\"types\":[\"country\",\"political\"]}]},\"addressComponents\":[{\"longName\":\"12\",\"shortName\":\"12\",\"types\":[\"street_number\"]},{\"longName\":\"Hlavn\\u00e1\",\"shortName\":\"Hlavn\\u00e1\",\"types\":[\"route\"]},{\"longName\":\"Ko\\u0161ice\",\"shortName\":\"KE\",\"types\":[\"locality\",\"political\"]},{\"longName\":\"Slovakia\",\"shortName\":\"SK\",\"types\":[\"country\",\"political\"]}]}]"
+    },
+    {
+        "name": "text search paginated to the cap",
+        "config": {
+            "pagination.max_pages": 2
+        },
+        "repeat": 1,
+        "call": {
+            "kind": "text_search_all",
+            "text": "museums"
+        },
+        "responses": [
+            {
+                "body": "{\"places\":[{\"id\":\"a\",\"displayName\":{\"text\":\"Page 1\"},\"formattedAddress\":\"123 Main St\",\"types\":[\"home\"],\"location\":{\"latitude\":1,\"longitude\":2},\"viewport\":{\"high\":{\"latitude\":3,\"longitude\":4},\"low\":{\"latitude\":5,\"longitude\":6}},\"regularOpeningHours\":{\"openNow\":true,\"periods\":[{\"open\":{\"day\":1,\"hour\":10,\"minute\":0},\"close\":{\"day\":1,\"hour\":17,\"minute\":30}}]},\"photos\":[{\"name\":\"places\\/place-1\\/photos\\/abc\"}],\"primaryType\":\"cafe\",\"addressComponents\":[{\"longText\":\"12\",\"shortText\":\"12\",\"types\":[\"street_number\"]},{\"longText\":\"Hlavn\\u00e1\",\"types\":[\"route\"]},{\"longText\":\"Ko\\u0161ice\",\"shortText\":\"KE\",\"types\":[\"locality\",\"political\"]},{\"longText\":\"Slovakia\",\"shortText\":\"SK\",\"types\":[\"country\",\"political\"]}]}],\"nextPageToken\":\"token-2\"}"
+            },
+            {
+                "body": "{\"places\":[{\"id\":\"b\",\"displayName\":{\"text\":\"Page 2\"},\"formattedAddress\":\"123 Main St\",\"types\":[\"home\"],\"location\":{\"latitude\":1,\"longitude\":2},\"viewport\":{\"high\":{\"latitude\":3,\"longitude\":4},\"low\":{\"latitude\":5,\"longitude\":6}},\"regularOpeningHours\":{\"openNow\":true,\"periods\":[{\"open\":{\"day\":1,\"hour\":10,\"minute\":0},\"close\":{\"day\":1,\"hour\":17,\"minute\":30}}]},\"photos\":[{\"name\":\"places\\/place-1\\/photos\\/abc\"}],\"primaryType\":\"cafe\",\"addressComponents\":[{\"longText\":\"12\",\"shortText\":\"12\",\"types\":[\"street_number\"]},{\"longText\":\"Hlavn\\u00e1\",\"types\":[\"route\"]},{\"longText\":\"Ko\\u0161ice\",\"shortText\":\"KE\",\"types\":[\"locality\",\"political\"]},{\"longText\":\"Slovakia\",\"shortText\":\"SK\",\"types\":[\"country\",\"political\"]}]}],\"nextPageToken\":\"token-3\"}"
+            }
+        ],
+        "requests": [
+            {
+                "method": "POST",
+                "url": "https://places.googleapis.com/v1/places:searchText",
+                "headers": {
+                    "content-type": "application/json",
+                    "x-goog-api-key": "<KEY>",
+                    "x-goog-fieldmask": "places.id,places.displayName,places.formattedAddress,places.location,places.viewport,places.types,places.regularOpeningHours,places.photos,nextPageToken"
+                },
+                "body": "{\"textQuery\":\"museums\",\"languageCode\":\"en\"}"
+            },
+            {
+                "method": "POST",
+                "url": "https://places.googleapis.com/v1/places:searchText",
+                "headers": {
+                    "content-type": "application/json",
+                    "x-goog-api-key": "<KEY>",
+                    "x-goog-fieldmask": "places.id,places.displayName,places.formattedAddress,places.location,places.viewport,places.types,places.regularOpeningHours,places.photos,nextPageToken"
+                },
+                "body": "{\"textQuery\":\"museums\",\"languageCode\":\"en\",\"pageToken\":\"token-2\"}"
+            }
+        ],
+        "events": [
+            {
+                "event": "received",
+                "endpoint": "textSearch",
+                "http_status": 200,
+                "google_status": null
+            },
+            {
+                "event": "received",
+                "endpoint": "textSearch",
+                "http_status": 200,
+                "google_status": null
+            }
+        ],
+        "result": "[{\"name\":\"Page 1\",\"id\":\"a\",\"formattedAddress\":\"123 Main St\",\"types\":[\"home\"],\"geometry\":{\"location\":{\"latitude\":1,\"longitude\":2},\"viewportNorthEast\":{\"latitude\":3,\"longitude\":4},\"viewportSouthWest\":{\"latitude\":5,\"longitude\":6}},\"openingHours\":{\"isOpen\":true,\"periods\":[{\"day\":1,\"from\":\"1000\",\"to\":\"1730\",\"openHour\":10,\"openMinute\":0,\"closeHour\":17,\"closeMinute\":30}]},\"photos\":[\"places\\/place-1\\/photos\\/abc\"],\"raw\":{\"id\":\"a\",\"displayName\":{\"text\":\"Page 1\"},\"formattedAddress\":\"123 Main St\",\"types\":[\"home\"],\"location\":{\"latitude\":1,\"longitude\":2},\"viewport\":{\"high\":{\"latitude\":3,\"longitude\":4},\"low\":{\"latitude\":5,\"longitude\":6}},\"regularOpeningHours\":{\"openNow\":true,\"periods\":[{\"open\":{\"day\":1,\"hour\":10,\"minute\":0},\"close\":{\"day\":1,\"hour\":17,\"minute\":30}}]},\"photos\":[{\"name\":\"places\\/place-1\\/photos\\/abc\"}],\"primaryType\":\"cafe\",\"addressComponents\":[{\"longText\":\"12\",\"shortText\":\"12\",\"types\":[\"street_number\"]},{\"longText\":\"Hlavn\\u00e1\",\"types\":[\"route\"]},{\"longText\":\"Ko\\u0161ice\",\"shortText\":\"KE\",\"types\":[\"locality\",\"political\"]},{\"longText\":\"Slovakia\",\"shortText\":\"SK\",\"types\":[\"country\",\"political\"]}]},\"addressComponents\":[{\"longName\":\"12\",\"shortName\":\"12\",\"types\":[\"street_number\"]},{\"longName\":\"Hlavn\\u00e1\",\"shortName\":\"Hlavn\\u00e1\",\"types\":[\"route\"]},{\"longName\":\"Ko\\u0161ice\",\"shortName\":\"KE\",\"types\":[\"locality\",\"political\"]},{\"longName\":\"Slovakia\",\"shortName\":\"SK\",\"types\":[\"country\",\"political\"]}]},{\"name\":\"Page 2\",\"id\":\"b\",\"formattedAddress\":\"123 Main St\",\"types\":[\"home\"],\"geometry\":{\"location\":{\"latitude\":1,\"longitude\":2},\"viewportNorthEast\":{\"latitude\":3,\"longitude\":4},\"viewportSouthWest\":{\"latitude\":5,\"longitude\":6}},\"openingHours\":{\"isOpen\":true,\"periods\":[{\"day\":1,\"from\":\"1000\",\"to\":\"1730\",\"openHour\":10,\"openMinute\":0,\"closeHour\":17,\"closeMinute\":30}]},\"photos\":[\"places\\/place-1\\/photos\\/abc\"],\"raw\":{\"id\":\"b\",\"displayName\":{\"text\":\"Page 2\"},\"formattedAddress\":\"123 Main St\",\"types\":[\"home\"],\"location\":{\"latitude\":1,\"longitude\":2},\"viewport\":{\"high\":{\"latitude\":3,\"longitude\":4},\"low\":{\"latitude\":5,\"longitude\":6}},\"regularOpeningHours\":{\"openNow\":true,\"periods\":[{\"open\":{\"day\":1,\"hour\":10,\"minute\":0},\"close\":{\"day\":1,\"hour\":17,\"minute\":30}}]},\"photos\":[{\"name\":\"places\\/place-1\\/photos\\/abc\"}],\"primaryType\":\"cafe\",\"addressComponents\":[{\"longText\":\"12\",\"shortText\":\"12\",\"types\":[\"street_number\"]},{\"longText\":\"Hlavn\\u00e1\",\"types\":[\"route\"]},{\"longText\":\"Ko\\u0161ice\",\"shortText\":\"KE\",\"types\":[\"locality\",\"political\"]},{\"longText\":\"Slovakia\",\"shortText\":\"SK\",\"types\":[\"country\",\"political\"]}]},\"addressComponents\":[{\"longName\":\"12\",\"shortName\":\"12\",\"types\":[\"street_number\"]},{\"longName\":\"Hlavn\\u00e1\",\"shortName\":\"Hlavn\\u00e1\",\"types\":[\"route\"]},{\"longName\":\"Ko\\u0161ice\",\"shortName\":\"KE\",\"types\":[\"locality\",\"political\"]},{\"longName\":\"Slovakia\",\"shortName\":\"SK\",\"types\":[\"country\",\"political\"]}]}]"
+    },
+    {
+        "name": "nearby search",
+        "config": {},
+        "repeat": 1,
+        "call": {
+            "kind": "nearby_search",
+            "location": [
+                48.1486,
+                17.1077
+            ],
+            "radius": 1500,
+            "included": [
+                "cafe"
+            ],
+            "excluded": [
+                "bar",
+                "pub"
+            ],
+            "max": 5,
+            "rank": "POPULARITY",
+            "language": "de"
+        },
+        "responses": [
+            {
+                "body": "{\"places\":[{\"id\":\"place-1\",\"displayName\":{\"text\":\"Somewhere\"},\"formattedAddress\":\"123 Main St\",\"types\":[\"home\"],\"location\":{\"latitude\":1,\"longitude\":2},\"viewport\":{\"high\":{\"latitude\":3,\"longitude\":4},\"low\":{\"latitude\":5,\"longitude\":6}},\"regularOpeningHours\":{\"openNow\":true,\"periods\":[{\"open\":{\"day\":1,\"hour\":10,\"minute\":0},\"close\":{\"day\":1,\"hour\":17,\"minute\":30}}]},\"photos\":[{\"name\":\"places\\/place-1\\/photos\\/abc\"}],\"primaryType\":\"cafe\",\"addressComponents\":[{\"longText\":\"12\",\"shortText\":\"12\",\"types\":[\"street_number\"]},{\"longText\":\"Hlavn\\u00e1\",\"types\":[\"route\"]},{\"longText\":\"Ko\\u0161ice\",\"shortText\":\"KE\",\"types\":[\"locality\",\"political\"]},{\"longText\":\"Slovakia\",\"shortText\":\"SK\",\"types\":[\"country\",\"political\"]}]}]}"
+            }
+        ],
+        "requests": [
+            {
+                "method": "POST",
+                "url": "https://places.googleapis.com/v1/places:searchNearby",
+                "headers": {
+                    "content-type": "application/json",
+                    "x-goog-api-key": "<KEY>",
+                    "x-goog-fieldmask": "places.id,places.displayName,places.formattedAddress,places.location,places.viewport,places.types,places.regularOpeningHours,places.photos"
+                },
+                "body": "{\"languageCode\":\"de\",\"locationRestriction\":{\"circle\":{\"center\":{\"latitude\":48.1486,\"longitude\":17.1077},\"radius\":1500}},\"includedTypes\":[\"cafe\"],\"excludedTypes\":[\"bar\",\"pub\"],\"maxResultCount\":5,\"rankPreference\":\"POPULARITY\"}"
+            }
+        ],
+        "events": [
+            {
+                "event": "received",
+                "endpoint": "nearbySearch",
+                "http_status": 200,
+                "google_status": null
+            }
+        ],
+        "result": "[{\"name\":\"Somewhere\",\"id\":\"place-1\",\"formattedAddress\":\"123 Main St\",\"types\":[\"home\"],\"geometry\":{\"location\":{\"latitude\":1,\"longitude\":2},\"viewportNorthEast\":{\"latitude\":3,\"longitude\":4},\"viewportSouthWest\":{\"latitude\":5,\"longitude\":6}},\"openingHours\":{\"isOpen\":true,\"periods\":[{\"day\":1,\"from\":\"1000\",\"to\":\"1730\",\"openHour\":10,\"openMinute\":0,\"closeHour\":17,\"closeMinute\":30}]},\"photos\":[\"places\\/place-1\\/photos\\/abc\"],\"raw\":{\"id\":\"place-1\",\"displayName\":{\"text\":\"Somewhere\"},\"formattedAddress\":\"123 Main St\",\"types\":[\"home\"],\"location\":{\"latitude\":1,\"longitude\":2},\"viewport\":{\"high\":{\"latitude\":3,\"longitude\":4},\"low\":{\"latitude\":5,\"longitude\":6}},\"regularOpeningHours\":{\"openNow\":true,\"periods\":[{\"open\":{\"day\":1,\"hour\":10,\"minute\":0},\"close\":{\"day\":1,\"hour\":17,\"minute\":30}}]},\"photos\":[{\"name\":\"places\\/place-1\\/photos\\/abc\"}],\"primaryType\":\"cafe\",\"addressComponents\":[{\"longText\":\"12\",\"shortText\":\"12\",\"types\":[\"street_number\"]},{\"longText\":\"Hlavn\\u00e1\",\"types\":[\"route\"]},{\"longText\":\"Ko\\u0161ice\",\"shortText\":\"KE\",\"types\":[\"locality\",\"political\"]},{\"longText\":\"Slovakia\",\"shortText\":\"SK\",\"types\":[\"country\",\"political\"]}]},\"addressComponents\":[{\"longName\":\"12\",\"shortName\":\"12\",\"types\":[\"street_number\"]},{\"longName\":\"Hlavn\\u00e1\",\"shortName\":\"Hlavn\\u00e1\",\"types\":[\"route\"]},{\"longName\":\"Ko\\u0161ice\",\"shortName\":\"KE\",\"types\":[\"locality\",\"political\"]},{\"longName\":\"Slovakia\",\"shortName\":\"SK\",\"types\":[\"country\",\"political\"]}]}]"
+    },
+    {
+        "name": "nearby search radius out of range",
+        "config": {},
+        "repeat": 1,
+        "call": {
+            "kind": "nearby_search",
+            "location": [
+                1,
+                2
+            ],
+            "radius": 50001
+        },
+        "responses": [],
+        "requests": [],
+        "events": [],
+        "error": {
+            "message": "The search radius must be between 0 and 50000 meters.",
+            "code": 0,
+            "google_status": null,
+            "google_reason": null,
+            "google_error_message": null,
+            "rate_limited": false,
+            "denied": false,
+            "unreachable": false,
+            "invalid_request": false
+        }
+    },
+    {
+        "name": "nearby search paginated",
+        "config": {},
+        "repeat": 1,
+        "call": {
+            "kind": "nearby_search_all",
+            "location": [
+                1,
+                2
+            ]
+        },
+        "responses": [
+            {
+                "body": "{\"places\":[{\"id\":\"place-1\",\"displayName\":{\"text\":\"Somewhere\"},\"formattedAddress\":\"123 Main St\",\"types\":[\"home\"],\"location\":{\"latitude\":1,\"longitude\":2},\"viewport\":{\"high\":{\"latitude\":3,\"longitude\":4},\"low\":{\"latitude\":5,\"longitude\":6}},\"regularOpeningHours\":{\"openNow\":true,\"periods\":[{\"open\":{\"day\":1,\"hour\":10,\"minute\":0},\"close\":{\"day\":1,\"hour\":17,\"minute\":30}}]},\"photos\":[{\"name\":\"places\\/place-1\\/photos\\/abc\"}],\"primaryType\":\"cafe\",\"addressComponents\":[{\"longText\":\"12\",\"shortText\":\"12\",\"types\":[\"street_number\"]},{\"longText\":\"Hlavn\\u00e1\",\"types\":[\"route\"]},{\"longText\":\"Ko\\u0161ice\",\"shortText\":\"KE\",\"types\":[\"locality\",\"political\"]},{\"longText\":\"Slovakia\",\"shortText\":\"SK\",\"types\":[\"country\",\"political\"]}]}],\"nextPageToken\":\"ignored\"}"
+            }
+        ],
+        "requests": [
+            {
+                "method": "POST",
+                "url": "https://places.googleapis.com/v1/places:searchNearby",
+                "headers": {
+                    "content-type": "application/json",
+                    "x-goog-api-key": "<KEY>",
+                    "x-goog-fieldmask": "places.id,places.displayName,places.formattedAddress,places.location,places.viewport,places.types,places.regularOpeningHours,places.photos"
+                },
+                "body": "{\"languageCode\":\"en\",\"locationRestriction\":{\"circle\":{\"center\":{\"latitude\":1,\"longitude\":2},\"radius\":5000}}}"
+            }
+        ],
+        "events": [
+            {
+                "event": "received",
+                "endpoint": "nearbySearch",
+                "http_status": 200,
+                "google_status": null
+            }
+        ],
+        "result": "[{\"name\":\"Somewhere\",\"id\":\"place-1\",\"formattedAddress\":\"123 Main St\",\"types\":[\"home\"],\"geometry\":{\"location\":{\"latitude\":1,\"longitude\":2},\"viewportNorthEast\":{\"latitude\":3,\"longitude\":4},\"viewportSouthWest\":{\"latitude\":5,\"longitude\":6}},\"openingHours\":{\"isOpen\":true,\"periods\":[{\"day\":1,\"from\":\"1000\",\"to\":\"1730\",\"openHour\":10,\"openMinute\":0,\"closeHour\":17,\"closeMinute\":30}]},\"photos\":[\"places\\/place-1\\/photos\\/abc\"],\"raw\":{\"id\":\"place-1\",\"displayName\":{\"text\":\"Somewhere\"},\"formattedAddress\":\"123 Main St\",\"types\":[\"home\"],\"location\":{\"latitude\":1,\"longitude\":2},\"viewport\":{\"high\":{\"latitude\":3,\"longitude\":4},\"low\":{\"latitude\":5,\"longitude\":6}},\"regularOpeningHours\":{\"openNow\":true,\"periods\":[{\"open\":{\"day\":1,\"hour\":10,\"minute\":0},\"close\":{\"day\":1,\"hour\":17,\"minute\":30}}]},\"photos\":[{\"name\":\"places\\/place-1\\/photos\\/abc\"}],\"primaryType\":\"cafe\",\"addressComponents\":[{\"longText\":\"12\",\"shortText\":\"12\",\"types\":[\"street_number\"]},{\"longText\":\"Hlavn\\u00e1\",\"types\":[\"route\"]},{\"longText\":\"Ko\\u0161ice\",\"shortText\":\"KE\",\"types\":[\"locality\",\"political\"]},{\"longText\":\"Slovakia\",\"shortText\":\"SK\",\"types\":[\"country\",\"political\"]}]},\"addressComponents\":[{\"longName\":\"12\",\"shortName\":\"12\",\"types\":[\"street_number\"]},{\"longName\":\"Hlavn\\u00e1\",\"shortName\":\"Hlavn\\u00e1\",\"types\":[\"route\"]},{\"longName\":\"Ko\\u0161ice\",\"shortName\":\"KE\",\"types\":[\"locality\",\"political\"]},{\"longName\":\"Slovakia\",\"shortName\":\"SK\",\"types\":[\"country\",\"political\"]}]}]"
+    },
+    {
+        "name": "find place with a bias",
+        "config": {},
+        "repeat": 1,
+        "call": {
+            "kind": "find_place",
+            "text": "Somewhere",
+            "bias": [
+                1,
+                2
+            ]
+        },
+        "responses": [
+            {
+                "body": "{\"places\":[{\"id\":\"place-1\",\"displayName\":{\"text\":\"Somewhere\"},\"formattedAddress\":\"123 Main St\",\"types\":[\"home\"],\"location\":{\"latitude\":1,\"longitude\":2},\"viewport\":{\"high\":{\"latitude\":3,\"longitude\":4},\"low\":{\"latitude\":5,\"longitude\":6}},\"regularOpeningHours\":{\"openNow\":true,\"periods\":[{\"open\":{\"day\":1,\"hour\":10,\"minute\":0},\"close\":{\"day\":1,\"hour\":17,\"minute\":30}}]},\"photos\":[{\"name\":\"places\\/place-1\\/photos\\/abc\"}],\"primaryType\":\"cafe\",\"addressComponents\":[{\"longText\":\"12\",\"shortText\":\"12\",\"types\":[\"street_number\"]},{\"longText\":\"Hlavn\\u00e1\",\"types\":[\"route\"]},{\"longText\":\"Ko\\u0161ice\",\"shortText\":\"KE\",\"types\":[\"locality\",\"political\"]},{\"longText\":\"Slovakia\",\"shortText\":\"SK\",\"types\":[\"country\",\"political\"]}]}]}"
+            }
+        ],
+        "requests": [
+            {
+                "method": "POST",
+                "url": "https://places.googleapis.com/v1/places:searchText",
+                "headers": {
+                    "content-type": "application/json",
+                    "x-goog-api-key": "<KEY>",
+                    "x-goog-fieldmask": "places.id,places.displayName,places.formattedAddress,places.location,places.viewport,places.types,places.regularOpeningHours,places.photos"
+                },
+                "body": "{\"textQuery\":\"Somewhere\",\"languageCode\":\"en\",\"pageSize\":1,\"locationBias\":{\"circle\":{\"center\":{\"latitude\":1,\"longitude\":2},\"radius\":5000}}}"
+            }
+        ],
+        "events": [
+            {
+                "event": "received",
+                "endpoint": "textSearch",
+                "http_status": 200,
+                "google_status": null
+            }
+        ],
+        "result": "{\"name\":\"Somewhere\",\"id\":\"place-1\",\"formattedAddress\":\"123 Main St\",\"types\":[\"home\"],\"geometry\":{\"location\":{\"latitude\":1,\"longitude\":2},\"viewportNorthEast\":{\"latitude\":3,\"longitude\":4},\"viewportSouthWest\":{\"latitude\":5,\"longitude\":6}},\"openingHours\":{\"isOpen\":true,\"periods\":[{\"day\":1,\"from\":\"1000\",\"to\":\"1730\",\"openHour\":10,\"openMinute\":0,\"closeHour\":17,\"closeMinute\":30}]},\"photos\":[\"places\\/place-1\\/photos\\/abc\"],\"raw\":{\"id\":\"place-1\",\"displayName\":{\"text\":\"Somewhere\"},\"formattedAddress\":\"123 Main St\",\"types\":[\"home\"],\"location\":{\"latitude\":1,\"longitude\":2},\"viewport\":{\"high\":{\"latitude\":3,\"longitude\":4},\"low\":{\"latitude\":5,\"longitude\":6}},\"regularOpeningHours\":{\"openNow\":true,\"periods\":[{\"open\":{\"day\":1,\"hour\":10,\"minute\":0},\"close\":{\"day\":1,\"hour\":17,\"minute\":30}}]},\"photos\":[{\"name\":\"places\\/place-1\\/photos\\/abc\"}],\"primaryType\":\"cafe\",\"addressComponents\":[{\"longText\":\"12\",\"shortText\":\"12\",\"types\":[\"street_number\"]},{\"longText\":\"Hlavn\\u00e1\",\"types\":[\"route\"]},{\"longText\":\"Ko\\u0161ice\",\"shortText\":\"KE\",\"types\":[\"locality\",\"political\"]},{\"longText\":\"Slovakia\",\"shortText\":\"SK\",\"types\":[\"country\",\"political\"]}]},\"addressComponents\":[{\"longName\":\"12\",\"shortName\":\"12\",\"types\":[\"street_number\"]},{\"longName\":\"Hlavn\\u00e1\",\"shortName\":\"Hlavn\\u00e1\",\"types\":[\"route\"]},{\"longName\":\"Ko\\u0161ice\",\"shortName\":\"KE\",\"types\":[\"locality\",\"political\"]},{\"longName\":\"Slovakia\",\"shortName\":\"SK\",\"types\":[\"country\",\"political\"]}]}"
+    },
+    {
+        "name": "find place without a match",
+        "config": {},
+        "repeat": 1,
+        "call": {
+            "kind": "find_place",
+            "text": "nothing"
+        },
+        "responses": [
+            {
+                "body": "[]"
+            }
+        ],
+        "requests": [
+            {
+                "method": "POST",
+                "url": "https://places.googleapis.com/v1/places:searchText",
+                "headers": {
+                    "content-type": "application/json",
+                    "x-goog-api-key": "<KEY>",
+                    "x-goog-fieldmask": "places.id,places.displayName,places.formattedAddress,places.location,places.viewport,places.types,places.regularOpeningHours,places.photos"
+                },
+                "body": "{\"textQuery\":\"nothing\",\"languageCode\":\"en\",\"pageSize\":1}"
+            }
+        ],
+        "events": [
+            {
+                "event": "received",
+                "endpoint": "textSearch",
+                "http_status": 200,
+                "google_status": null
+            }
+        ],
+        "result": "null"
+    },
+    {
+        "name": "distance",
+        "config": {},
+        "repeat": 1,
+        "call": {
+            "kind": "distance",
+            "from": [
+                48.1486,
+                17.1077
+            ],
+            "to": [
+                48.2082,
+                16.3738
+            ],
+            "mode": "walking"
+        },
+        "responses": [
+            {
+                "body": "[{\"originIndex\":0,\"destinationIndex\":0,\"distanceMeters\":79450,\"duration\":\"62400s\",\"condition\":\"ROUTE_EXISTS\"}]"
+            }
+        ],
+        "requests": [
+            {
+                "method": "POST",
+                "url": "https://routes.googleapis.com/distanceMatrix/v2:computeRouteMatrix",
+                "headers": {
+                    "content-type": "application/json",
+                    "x-goog-api-key": "<KEY>",
+                    "x-goog-fieldmask": "originIndex,destinationIndex,distanceMeters,duration,condition,status"
+                },
+                "body": "{\"origins\":[{\"waypoint\":{\"location\":{\"latLng\":{\"latitude\":48.1486,\"longitude\":17.1077}}}}],\"destinations\":[{\"waypoint\":{\"location\":{\"latLng\":{\"latitude\":48.2082,\"longitude\":16.3738}}}}],\"travelMode\":\"WALK\"}"
+            }
+        ],
+        "events": [
+            {
+                "event": "received",
+                "endpoint": "distance",
+                "http_status": 200,
+                "google_status": null
+            }
+        ],
+        "result": "{\"type\":\"walking\",\"humanReadableDistance\":\"79.5 km\",\"distanceInMeters\":79450,\"humanReadableDuration\":\"17h 20m\",\"durationInSeconds\":62400}"
+    },
+    {
+        "name": "distance departing",
+        "config": {},
+        "repeat": 1,
+        "call": {
+            "kind": "distance",
+            "from": [
+                1,
+                2
+            ],
+            "to": [
+                3,
+                4
+            ],
+            "mode": "driving",
+            "departure": "2026-06-26T12:00:00+02:00"
+        },
+        "responses": [
+            {
+                "body": "[{\"originIndex\":0,\"destinationIndex\":0,\"distanceMeters\":10000,\"duration\":\"600s\",\"condition\":\"ROUTE_EXISTS\"}]"
+            }
+        ],
+        "requests": [
+            {
+                "method": "POST",
+                "url": "https://routes.googleapis.com/distanceMatrix/v2:computeRouteMatrix",
+                "headers": {
+                    "content-type": "application/json",
+                    "x-goog-api-key": "<KEY>",
+                    "x-goog-fieldmask": "originIndex,destinationIndex,distanceMeters,duration,condition,status"
+                },
+                "body": "{\"origins\":[{\"waypoint\":{\"location\":{\"latLng\":{\"latitude\":1,\"longitude\":2}}}}],\"destinations\":[{\"waypoint\":{\"location\":{\"latLng\":{\"latitude\":3,\"longitude\":4}}}}],\"travelMode\":\"DRIVE\",\"departureTime\":\"2026-06-26T10:00:00Z\",\"routingPreference\":\"TRAFFIC_AWARE\"}"
+            }
+        ],
+        "events": [
+            {
+                "event": "received",
+                "endpoint": "distance",
+                "http_status": 200,
+                "google_status": null
+            }
+        ],
+        "result": "{\"type\":\"driving\",\"humanReadableDistance\":\"10 km\",\"distanceInMeters\":10000,\"humanReadableDuration\":\"10m\",\"durationInSeconds\":600}"
+    },
+    {
+        "name": "distance transit departing",
+        "config": {},
+        "repeat": 1,
+        "call": {
+            "kind": "distance",
+            "from": [
+                1,
+                2
+            ],
+            "to": [
+                3,
+                4
+            ],
+            "mode": "transit",
+            "departure": "2026-06-26T10:00:00Z"
+        },
+        "responses": [
+            {
+                "body": "[{\"originIndex\":0,\"destinationIndex\":0,\"distanceMeters\":10000,\"duration\":\"3725.9s\",\"condition\":\"ROUTE_EXISTS\"}]"
+            }
+        ],
+        "requests": [
+            {
+                "method": "POST",
+                "url": "https://routes.googleapis.com/distanceMatrix/v2:computeRouteMatrix",
+                "headers": {
+                    "content-type": "application/json",
+                    "x-goog-api-key": "<KEY>",
+                    "x-goog-fieldmask": "originIndex,destinationIndex,distanceMeters,duration,condition,status"
+                },
+                "body": "{\"origins\":[{\"waypoint\":{\"location\":{\"latLng\":{\"latitude\":1,\"longitude\":2}}}}],\"destinations\":[{\"waypoint\":{\"location\":{\"latLng\":{\"latitude\":3,\"longitude\":4}}}}],\"travelMode\":\"TRANSIT\",\"departureTime\":\"2026-06-26T10:00:00Z\"}"
+            }
+        ],
+        "events": [
+            {
+                "event": "received",
+                "endpoint": "distance",
+                "http_status": 200,
+                "google_status": null
+            }
+        ],
+        "result": "{\"type\":\"transit\",\"humanReadableDistance\":\"10 km\",\"distanceInMeters\":10000,\"humanReadableDuration\":\"1h 2m 5s\",\"durationInSeconds\":3725}"
+    },
+    {
+        "name": "distance to several destinations",
+        "config": {},
+        "repeat": 1,
+        "call": {
+            "kind": "distance",
+            "from": [
+                1,
+                2
+            ],
+            "to": [
+                [
+                    3,
+                    4
+                ],
+                [
+                    5,
+                    6
+                ]
+            ],
+            "mode": "bicycling"
+        },
+        "responses": [
+            {
+                "body": "[{\"originIndex\":0,\"destinationIndex\":1,\"distanceMeters\":15000,\"duration\":\"900s\",\"condition\":\"ROUTE_EXISTS\"},{\"originIndex\":0,\"destinationIndex\":0,\"distanceMeters\":10000,\"duration\":\"600s\",\"condition\":\"ROUTE_EXISTS\"}]"
+            }
+        ],
+        "requests": [
+            {
+                "method": "POST",
+                "url": "https://routes.googleapis.com/distanceMatrix/v2:computeRouteMatrix",
+                "headers": {
+                    "content-type": "application/json",
+                    "x-goog-api-key": "<KEY>",
+                    "x-goog-fieldmask": "originIndex,destinationIndex,distanceMeters,duration,condition,status"
+                },
+                "body": "{\"origins\":[{\"waypoint\":{\"location\":{\"latLng\":{\"latitude\":1,\"longitude\":2}}}}],\"destinations\":[{\"waypoint\":{\"location\":{\"latLng\":{\"latitude\":3,\"longitude\":4}}}},{\"waypoint\":{\"location\":{\"latLng\":{\"latitude\":5,\"longitude\":6}}}}],\"travelMode\":\"BICYCLE\"}"
+            }
+        ],
+        "events": [
+            {
+                "event": "received",
+                "endpoint": "distance",
+                "http_status": 200,
+                "google_status": null
+            }
+        ],
+        "result": "{\"type\":\"bicycling\",\"distances\":[{\"type\":\"bicycling\",\"humanReadableDistance\":\"10 km\",\"distanceInMeters\":10000,\"humanReadableDuration\":\"10m\",\"durationInSeconds\":600},{\"type\":\"bicycling\",\"humanReadableDistance\":\"15 km\",\"distanceInMeters\":15000,\"humanReadableDuration\":\"15m\",\"durationInSeconds\":900}]}"
+    },
+    {
+        "name": "distance without a route",
+        "config": {},
+        "repeat": 1,
+        "call": {
+            "kind": "distance",
+            "from": [
+                1,
+                2
+            ],
+            "to": [
+                [
+                    3,
+                    4
+                ],
+                [
+                    5,
+                    6
+                ]
+            ]
+        },
+        "responses": [
+            {
+                "body": "[{\"originIndex\":0,\"destinationIndex\":0,\"distanceMeters\":10000,\"duration\":\"600s\",\"condition\":\"ROUTE_EXISTS\"},{\"originIndex\":0,\"destinationIndex\":1,\"condition\":\"ROUTE_NOT_FOUND\"}]"
+            }
+        ],
+        "requests": [
+            {
+                "method": "POST",
+                "url": "https://routes.googleapis.com/distanceMatrix/v2:computeRouteMatrix",
+                "headers": {
+                    "content-type": "application/json",
+                    "x-goog-api-key": "<KEY>",
+                    "x-goog-fieldmask": "originIndex,destinationIndex,distanceMeters,duration,condition,status"
+                },
+                "body": "{\"origins\":[{\"waypoint\":{\"location\":{\"latLng\":{\"latitude\":1,\"longitude\":2}}}}],\"destinations\":[{\"waypoint\":{\"location\":{\"latLng\":{\"latitude\":3,\"longitude\":4}}}},{\"waypoint\":{\"location\":{\"latLng\":{\"latitude\":5,\"longitude\":6}}}}],\"travelMode\":\"DRIVE\"}"
+            }
+        ],
+        "events": [
+            {
+                "event": "received",
+                "endpoint": "distance",
+                "http_status": 200,
+                "google_status": null
+            }
+        ],
+        "error": {
+            "message": "No route exists between origin 0 and destination 1 (condition: ROUTE_NOT_FOUND).",
+            "code": 0,
+            "google_status": null,
+            "google_reason": null,
+            "google_error_message": null,
+            "rate_limited": false,
+            "denied": false,
+            "unreachable": false,
+            "invalid_request": false
+        }
+    },
+    {
+        "name": "distance empty answer",
+        "config": {},
+        "repeat": 1,
+        "call": {
+            "kind": "distance",
+            "from": [
+                1,
+                2
+            ],
+            "to": [
+                3,
+                4
+            ]
+        },
+        "responses": [
+            {
+                "body": "[]"
+            }
+        ],
+        "requests": [
+            {
+                "method": "POST",
+                "url": "https://routes.googleapis.com/distanceMatrix/v2:computeRouteMatrix",
+                "headers": {
+                    "content-type": "application/json",
+                    "x-goog-api-key": "<KEY>",
+                    "x-goog-fieldmask": "originIndex,destinationIndex,distanceMeters,duration,condition,status"
+                },
+                "body": "{\"origins\":[{\"waypoint\":{\"location\":{\"latLng\":{\"latitude\":1,\"longitude\":2}}}}],\"destinations\":[{\"waypoint\":{\"location\":{\"latLng\":{\"latitude\":3,\"longitude\":4}}}}],\"travelMode\":\"DRIVE\"}"
+            }
+        ],
+        "events": [
+            {
+                "event": "failed",
+                "endpoint": "distance",
+                "http_status": 200,
+                "google_status": null,
+                "message": ""
+            }
+        ],
+        "error": {
+            "message": "Places API request failed. Response: []",
+            "code": 200,
+            "google_status": null,
+            "google_reason": null,
+            "google_error_message": null,
+            "rate_limited": false,
+            "denied": false,
+            "unreachable": false,
+            "invalid_request": false
+        }
+    },
+    {
+        "name": "distance not json",
+        "config": {},
+        "repeat": 1,
+        "call": {
+            "kind": "distance",
+            "from": [
+                1,
+                2
+            ],
+            "to": [
+                3,
+                4
+            ]
+        },
+        "responses": [
+            {
+                "body": "not json"
+            }
+        ],
+        "requests": [
+            {
+                "method": "POST",
+                "url": "https://routes.googleapis.com/distanceMatrix/v2:computeRouteMatrix",
+                "headers": {
+                    "content-type": "application/json",
+                    "x-goog-api-key": "<KEY>",
+                    "x-goog-fieldmask": "originIndex,destinationIndex,distanceMeters,duration,condition,status"
+                },
+                "body": "{\"origins\":[{\"waypoint\":{\"location\":{\"latLng\":{\"latitude\":1,\"longitude\":2}}}}],\"destinations\":[{\"waypoint\":{\"location\":{\"latLng\":{\"latitude\":3,\"longitude\":4}}}}],\"travelMode\":\"DRIVE\"}"
+            }
+        ],
+        "events": [
+            {
+                "event": "failed",
+                "endpoint": "distance",
+                "http_status": 200,
+                "google_status": null,
+                "message": ""
+            }
+        ],
+        "error": {
+            "message": "Places API request failed. Response: not json",
+            "code": 200,
+            "google_status": null,
+            "google_reason": null,
+            "google_error_message": null,
+            "rate_limited": false,
+            "denied": false,
+            "unreachable": false,
+            "invalid_request": false
+        }
+    },
+    {
+        "name": "distance invalid key (array-wrapped)",
+        "config": {},
+        "repeat": 1,
+        "call": {
+            "kind": "distance",
+            "from": [
+                1,
+                2
+            ],
+            "to": [
+                3,
+                4
+            ]
+        },
+        "responses": [
+            {
+                "body": "[{\"error\":{\"code\":400,\"message\":\"API key not valid. Please pass a valid API key.\",\"status\":\"INVALID_ARGUMENT\",\"details\":[{\"@type\":\"type.googleapis.com\\/google.rpc.ErrorInfo\",\"reason\":\"API_KEY_INVALID\",\"domain\":\"googleapis.com\",\"metadata\":{\"service\":\"routes.googleapis.com\"}},{\"@type\":\"type.googleapis.com\\/google.rpc.LocalizedMessage\",\"locale\":\"en-US\",\"message\":\"API key not valid. Please pass a valid API key.\"}]}}]",
+                "status": 400
+            }
+        ],
+        "requests": [
+            {
+                "method": "POST",
+                "url": "https://routes.googleapis.com/distanceMatrix/v2:computeRouteMatrix",
+                "headers": {
+                    "content-type": "application/json",
+                    "x-goog-api-key": "<KEY>",
+                    "x-goog-fieldmask": "originIndex,destinationIndex,distanceMeters,duration,condition,status"
+                },
+                "body": "{\"origins\":[{\"waypoint\":{\"location\":{\"latLng\":{\"latitude\":1,\"longitude\":2}}}}],\"destinations\":[{\"waypoint\":{\"location\":{\"latLng\":{\"latitude\":3,\"longitude\":4}}}}],\"travelMode\":\"DRIVE\"}"
+            }
+        ],
+        "events": [
+            {
+                "event": "failed",
+                "endpoint": "distance",
+                "http_status": 400,
+                "google_status": "INVALID_ARGUMENT",
+                "message": "API key not valid. Please pass a valid API key."
+            }
+        ],
+        "error": {
+            "message": "Places API request failed. Response: [{\"error\":{\"code\":400,\"message\":\"API key not valid. Please pass a valid API key.\",\"status\":\"INVALID_ARGUMENT\",\"details\":[{\"@type\":\"type.googleapis.com\\/google.rpc.ErrorInfo\",\"reason\":\"API_KEY_INVALID\",\"domain\":\"googleapis.com\",\"metadata\":{\"service\":\"routes.googleapis.com\"}},{\"@type\":\"type.googleapis.com\\/google.rpc.LocalizedMessage\",\"locale\":\"en-US\",\"message\":\"API key not valid. Please pass a valid API key.\"}]}}]",
+            "code": 400,
+            "google_status": "INVALID_ARGUMENT",
+            "google_reason": "API_KEY_INVALID",
+            "google_error_message": "API key not valid. Please pass a valid API key.",
+            "rate_limited": false,
+            "denied": true,
+            "unreachable": false,
+            "invalid_request": false
+        }
+    },
+    {
+        "name": "distance quota (array-wrapped)",
+        "config": {},
+        "repeat": 1,
+        "call": {
+            "kind": "distance",
+            "from": [
+                1,
+                2
+            ],
+            "to": [
+                3,
+                4
+            ]
+        },
+        "responses": [
+            {
+                "body": "[{\"error\":{\"code\":429,\"message\":\"Quota exceeded.\",\"status\":\"RESOURCE_EXHAUSTED\"}}]",
+                "status": 429
+            }
+        ],
+        "requests": [
+            {
+                "method": "POST",
+                "url": "https://routes.googleapis.com/distanceMatrix/v2:computeRouteMatrix",
+                "headers": {
+                    "content-type": "application/json",
+                    "x-goog-api-key": "<KEY>",
+                    "x-goog-fieldmask": "originIndex,destinationIndex,distanceMeters,duration,condition,status"
+                },
+                "body": "{\"origins\":[{\"waypoint\":{\"location\":{\"latLng\":{\"latitude\":1,\"longitude\":2}}}}],\"destinations\":[{\"waypoint\":{\"location\":{\"latLng\":{\"latitude\":3,\"longitude\":4}}}}],\"travelMode\":\"DRIVE\"}"
+            }
+        ],
+        "events": [
+            {
+                "event": "failed",
+                "endpoint": "distance",
+                "http_status": 429,
+                "google_status": "RESOURCE_EXHAUSTED",
+                "message": "Quota exceeded."
+            }
+        ],
+        "error": {
+            "message": "Places API request failed. Response: [{\"error\":{\"code\":429,\"message\":\"Quota exceeded.\",\"status\":\"RESOURCE_EXHAUSTED\"}}]",
+            "code": 429,
+            "google_status": "RESOURCE_EXHAUSTED",
+            "google_reason": null,
+            "google_error_message": "Quota exceeded.",
+            "rate_limited": true,
+            "denied": false,
+            "unreachable": false,
+            "invalid_request": false
+        }
+    },
+    {
+        "name": "distance cached",
+        "config": {
+            "cache.enabled": true
+        },
+        "repeat": 2,
+        "call": {
+            "kind": "distance",
+            "from": [
+                1,
+                2
+            ],
+            "to": [
+                3,
+                4
+            ]
+        },
+        "responses": [
+            {
+                "body": "[{\"originIndex\":0,\"destinationIndex\":0,\"distanceMeters\":1450,\"duration\":\"59s\",\"condition\":\"ROUTE_EXISTS\"}]"
+            }
+        ],
+        "requests": [
+            {
+                "method": "POST",
+                "url": "https://routes.googleapis.com/distanceMatrix/v2:computeRouteMatrix",
+                "headers": {
+                    "content-type": "application/json",
+                    "x-goog-api-key": "<KEY>",
+                    "x-goog-fieldmask": "originIndex,destinationIndex,distanceMeters,duration,condition,status"
+                },
+                "body": "{\"origins\":[{\"waypoint\":{\"location\":{\"latLng\":{\"latitude\":1,\"longitude\":2}}}}],\"destinations\":[{\"waypoint\":{\"location\":{\"latLng\":{\"latitude\":3,\"longitude\":4}}}}],\"travelMode\":\"DRIVE\"}"
+            }
+        ],
+        "events": [
+            {
+                "event": "received",
+                "endpoint": "distance",
+                "http_status": 200,
+                "google_status": null
+            }
+        ],
+        "result": "{\"type\":\"driving\",\"humanReadableDistance\":\"1.5 km\",\"distanceInMeters\":1450,\"humanReadableDuration\":\"59s\",\"durationInSeconds\":59}"
+    },
+    {
+        "name": "matrix",
+        "config": {},
+        "repeat": 1,
+        "call": {
+            "kind": "matrix",
+            "origins": [
+                [
+                    1,
+                    1
+                ],
+                [
+                    2,
+                    2
+                ]
+            ],
+            "destinations": [
+                [
+                    3,
+                    3
+                ],
+                [
+                    4,
+                    4
+                ]
+            ],
+            "mode": "driving",
+            "departure": "2026-06-26T10:00:00Z"
+        },
+        "responses": [
+            {
+                "body": "[{\"originIndex\":1,\"destinationIndex\":0,\"distanceMeters\":20000,\"duration\":\"1200s\",\"condition\":\"ROUTE_EXISTS\"},{\"originIndex\":0,\"destinationIndex\":0,\"distanceMeters\":10000,\"duration\":\"600s\",\"condition\":\"ROUTE_EXISTS\"},{\"originIndex\":0,\"destinationIndex\":1,\"condition\":\"ROUTE_NOT_FOUND\",\"status\":{\"code\":5}},{\"originIndex\":1,\"destinationIndex\":1,\"distanceMeters\":30000,\"duration\":\"1800s\",\"condition\":\"ROUTE_EXISTS\"}]"
+            }
+        ],
+        "requests": [
+            {
+                "method": "POST",
+                "url": "https://routes.googleapis.com/distanceMatrix/v2:computeRouteMatrix",
+                "headers": {
+                    "content-type": "application/json",
+                    "x-goog-api-key": "<KEY>",
+                    "x-goog-fieldmask": "originIndex,destinationIndex,distanceMeters,duration,condition,status"
+                },
+                "body": "{\"origins\":[{\"waypoint\":{\"location\":{\"latLng\":{\"latitude\":1,\"longitude\":1}}}},{\"waypoint\":{\"location\":{\"latLng\":{\"latitude\":2,\"longitude\":2}}}}],\"destinations\":[{\"waypoint\":{\"location\":{\"latLng\":{\"latitude\":3,\"longitude\":3}}}},{\"waypoint\":{\"location\":{\"latLng\":{\"latitude\":4,\"longitude\":4}}}}],\"travelMode\":\"DRIVE\",\"departureTime\":\"2026-06-26T10:00:00Z\",\"routingPreference\":\"TRAFFIC_AWARE\"}"
+            }
+        ],
+        "events": [
+            {
+                "event": "received",
+                "endpoint": "computeMatrix",
+                "http_status": 200,
+                "google_status": null
+            }
+        ],
+        "result": "{\"elements\":[{\"originIndex\":0,\"destinationIndex\":0,\"condition\":\"ROUTE_EXISTS\",\"distance\":{\"type\":\"driving\",\"humanReadableDistance\":\"10 km\",\"distanceInMeters\":10000,\"humanReadableDuration\":\"10m\",\"durationInSeconds\":600},\"status\":null},{\"originIndex\":0,\"destinationIndex\":1,\"condition\":\"ROUTE_NOT_FOUND\",\"distance\":null,\"status\":\"5\"},{\"originIndex\":1,\"destinationIndex\":0,\"condition\":\"ROUTE_EXISTS\",\"distance\":{\"type\":\"driving\",\"humanReadableDistance\":\"20 km\",\"distanceInMeters\":20000,\"humanReadableDuration\":\"20m\",\"durationInSeconds\":1200},\"status\":null},{\"originIndex\":1,\"destinationIndex\":1,\"condition\":\"ROUTE_EXISTS\",\"distance\":{\"type\":\"driving\",\"humanReadableDistance\":\"30 km\",\"distanceInMeters\":30000,\"humanReadableDuration\":\"30m\",\"durationInSeconds\":1800},\"status\":null}],\"originCount\":2,\"destinationCount\":2,\"type\":\"driving\"}"
+    },
+    {
+        "name": "matrix walking",
+        "config": {},
+        "repeat": 1,
+        "call": {
+            "kind": "matrix",
+            "origins": [
+                [
+                    1,
+                    1
+                ]
+            ],
+            "destinations": [
+                [
+                    2,
+                    2
+                ]
+            ],
+            "mode": "walking",
+            "departure": "2026-06-26T10:00:00Z"
+        },
+        "responses": [
+            {
+                "body": "[{\"originIndex\":0,\"destinationIndex\":0,\"condition\":7}]"
+            }
+        ],
+        "requests": [
+            {
+                "method": "POST",
+                "url": "https://routes.googleapis.com/distanceMatrix/v2:computeRouteMatrix",
+                "headers": {
+                    "content-type": "application/json",
+                    "x-goog-api-key": "<KEY>",
+                    "x-goog-fieldmask": "originIndex,destinationIndex,distanceMeters,duration,condition,status"
+                },
+                "body": "{\"origins\":[{\"waypoint\":{\"location\":{\"latLng\":{\"latitude\":1,\"longitude\":1}}}}],\"destinations\":[{\"waypoint\":{\"location\":{\"latLng\":{\"latitude\":2,\"longitude\":2}}}}],\"travelMode\":\"WALK\",\"departureTime\":\"2026-06-26T10:00:00Z\"}"
+            }
+        ],
+        "events": [
+            {
+                "event": "received",
+                "endpoint": "computeMatrix",
+                "http_status": 200,
+                "google_status": null
+            }
+        ],
+        "result": "{\"elements\":[{\"originIndex\":0,\"destinationIndex\":0,\"condition\":\"ROUTE_NOT_FOUND\",\"distance\":null,\"status\":null}],\"originCount\":1,\"destinationCount\":1,\"type\":\"walking\"}"
+    },
+    {
+        "name": "matrix not json",
+        "config": {},
+        "repeat": 1,
+        "call": {
+            "kind": "matrix",
+            "origins": [
+                [
+                    1,
+                    1
+                ]
+            ],
+            "destinations": [
+                [
+                    2,
+                    2
+                ]
+            ]
+        },
+        "responses": [
+            {
+                "body": "upstream proxy says hi"
+            }
+        ],
+        "requests": [
+            {
+                "method": "POST",
+                "url": "https://routes.googleapis.com/distanceMatrix/v2:computeRouteMatrix",
+                "headers": {
+                    "content-type": "application/json",
+                    "x-goog-api-key": "<KEY>",
+                    "x-goog-fieldmask": "originIndex,destinationIndex,distanceMeters,duration,condition,status"
+                },
+                "body": "{\"origins\":[{\"waypoint\":{\"location\":{\"latLng\":{\"latitude\":1,\"longitude\":1}}}}],\"destinations\":[{\"waypoint\":{\"location\":{\"latLng\":{\"latitude\":2,\"longitude\":2}}}}],\"travelMode\":\"DRIVE\"}"
+            }
+        ],
+        "events": [
+            {
+                "event": "failed",
+                "endpoint": "computeMatrix",
+                "http_status": 200,
+                "google_status": null,
+                "message": ""
+            }
+        ],
+        "error": {
+            "message": "Places API request failed. Response: upstream proxy says hi",
+            "code": 200,
+            "google_status": null,
+            "google_reason": null,
+            "google_error_message": null,
+            "rate_limited": false,
+            "denied": false,
+            "unreachable": false,
+            "invalid_request": false
+        }
+    },
+    {
+        "name": "matrix empty",
+        "config": {},
+        "repeat": 1,
+        "call": {
+            "kind": "matrix",
+            "origins": [
+                [
+                    1,
+                    1
+                ]
+            ],
+            "destinations": [
+                [
+                    2,
+                    2
+                ]
+            ]
+        },
+        "responses": [
+            {
+                "body": "[]"
+            }
+        ],
+        "requests": [
+            {
+                "method": "POST",
+                "url": "https://routes.googleapis.com/distanceMatrix/v2:computeRouteMatrix",
+                "headers": {
+                    "content-type": "application/json",
+                    "x-goog-api-key": "<KEY>",
+                    "x-goog-fieldmask": "originIndex,destinationIndex,distanceMeters,duration,condition,status"
+                },
+                "body": "{\"origins\":[{\"waypoint\":{\"location\":{\"latLng\":{\"latitude\":1,\"longitude\":1}}}}],\"destinations\":[{\"waypoint\":{\"location\":{\"latLng\":{\"latitude\":2,\"longitude\":2}}}}],\"travelMode\":\"DRIVE\"}"
+            }
+        ],
+        "events": [
+            {
+                "event": "received",
+                "endpoint": "computeMatrix",
+                "http_status": 200,
+                "google_status": null
+            }
+        ],
+        "result": "{\"elements\":[],\"originCount\":1,\"destinationCount\":1,\"type\":\"driving\"}"
+    },
+    {
+        "name": "photo uri",
+        "config": {},
+        "repeat": 1,
+        "call": {
+            "kind": "photo_uri",
+            "name": "/places/p1/photos/abc",
+            "width": 400,
+            "height": 300
+        },
+        "responses": [
+            {
+                "body": "{\"name\":\"places\\/p1\\/photos\\/abc\\/media\",\"photoUri\":\"https:\\/\\/lh3.googleusercontent.com\\/key-free\"}"
+            }
+        ],
+        "requests": [
+            {
+                "method": "GET",
+                "url": "https://places.googleapis.com/v1/places/p1/photos/abc/media?maxWidthPx=400&maxHeightPx=300&skipHttpRedirect=true",
+                "headers": {
+                    "x-goog-api-key": "<KEY>"
+                },
+                "body": null
+            }
+        ],
+        "events": [
+            {
+                "event": "received",
+                "endpoint": "photoUri",
+                "http_status": 200,
+                "google_status": null
+            }
+        ],
+        "result": "\"https:\\/\\/lh3.googleusercontent.com\\/key-free\""
+    },
+    {
+        "name": "photo uri missing",
+        "config": {},
+        "repeat": 1,
+        "call": {
+            "kind": "photo_uri",
+            "name": "places/p1/photos/abc"
+        },
+        "responses": [
+            {
+                "body": "{\"name\":\"x\"}"
+            }
+        ],
+        "requests": [
+            {
+                "method": "GET",
+                "url": "https://places.googleapis.com/v1/places/p1/photos/abc/media?maxWidthPx=1600&maxHeightPx=1600&skipHttpRedirect=true",
+                "headers": {
+                    "x-goog-api-key": "<KEY>"
+                },
+                "body": null
+            }
+        ],
+        "events": [
+            {
+                "event": "received",
+                "endpoint": "photoUri",
+                "http_status": 200,
+                "google_status": null
+            }
+        ],
+        "result": "\"\""
+    },
+    {
+        "name": "photo contents",
+        "config": {},
+        "repeat": 1,
+        "call": {
+            "kind": "photo_contents",
+            "name": "places/p1/photos/abc"
+        },
+        "responses": [
+            {
+                "body": "RAW-IMAGE-BYTES",
+                "type": "image/jpeg"
+            }
+        ],
+        "requests": [
+            {
+                "method": "GET",
+                "url": "https://places.googleapis.com/v1/places/p1/photos/abc/media?maxWidthPx=1600&maxHeightPx=1600",
+                "headers": {
+                    "x-goog-api-key": "<KEY>"
+                },
+                "body": null
+            }
+        ],
+        "events": [
+            {
+                "event": "received",
+                "endpoint": "photoContents",
+                "http_status": 200,
+                "google_status": null
+            }
+        ],
+        "result": "\"UkFXLUlNQUdFLUJZVEVT\""
+    },
+    {
+        "name": "photo contents not found",
+        "config": {},
+        "repeat": 1,
+        "call": {
+            "kind": "photo_contents",
+            "name": "places/p1/photos/missing"
+        },
+        "responses": [
+            {
+                "body": "{\"error\":{\"status\":\"NOT_FOUND\"}}",
+                "status": 404
+            }
+        ],
+        "requests": [
+            {
+                "method": "GET",
+                "url": "https://places.googleapis.com/v1/places/p1/photos/missing/media?maxWidthPx=1600&maxHeightPx=1600",
+                "headers": {
+                    "x-goog-api-key": "<KEY>"
+                },
+                "body": null
+            }
+        ],
+        "events": [
+            {
+                "event": "failed",
+                "endpoint": "photoContents",
+                "http_status": 404,
+                "google_status": "NOT_FOUND",
+                "message": ""
+            }
+        ],
+        "error": {
+            "message": "Places API request failed. Response: {\"error\":{\"status\":\"NOT_FOUND\"}}",
+            "code": 404,
+            "google_status": "NOT_FOUND",
+            "google_reason": null,
+            "google_error_message": null,
+            "rate_limited": false,
+            "denied": false,
+            "unreachable": false,
+            "invalid_request": false
+        }
+    },
+    {
+        "name": "check healthy",
+        "config": {},
+        "repeat": 1,
+        "call": {
+            "kind": "check"
+        },
+        "responses": [
+            {
+                "body": "{\"places\":[]}"
+            },
+            {
+                "body": "[]"
+            },
+            {
+                "body": "{\"status\":\"ZERO_RESULTS\",\"results\":[]}"
+            }
+        ],
+        "requests": [
+            {
+                "method": "POST",
+                "url": "https://places.googleapis.com/v1/places:searchText",
+                "headers": {
+                    "content-type": "application/json",
+                    "x-goog-api-key": "<KEY>",
+                    "x-goog-fieldmask": "places.id"
+                },
+                "body": "{\"textQuery\":\"test\"}"
+            },
+            {
+                "method": "POST",
+                "url": "https://routes.googleapis.com/distanceMatrix/v2:computeRouteMatrix",
+                "headers": {
+                    "content-type": "application/json",
+                    "x-goog-api-key": "<KEY>",
+                    "x-goog-fieldmask": "originIndex,destinationIndex,condition"
+                },
+                "body": "{\"origins\":[{\"waypoint\":{\"location\":{\"latLng\":{\"latitude\":0,\"longitude\":0}}}}],\"destinations\":[{\"waypoint\":{\"location\":{\"latLng\":{\"latitude\":0,\"longitude\":0}}}}],\"travelMode\":\"DRIVE\"}"
+            },
+            {
+                "method": "GET",
+                "url": "https://maps.googleapis.com/maps/api/geocode/json?address=Googleplex&key=<KEY>",
+                "headers": [],
+                "body": null
+            }
+        ],
+        "events": [],
+        "result": "[{\"api\":\"Places API (New)\",\"ok\":true,\"detail\":\"Reachable and authorized.\"},{\"api\":\"Routes API\",\"ok\":true,\"detail\":\"Reachable and authorized.\"},{\"api\":\"Geocoding API\",\"ok\":true,\"detail\":\"Reachable and authorized.\"}]"
+    },
+    {
+        "name": "check failing",
+        "config": {
+            "http.retries": 2
+        },
+        "repeat": 1,
+        "call": {
+            "kind": "check"
+        },
+        "responses": [
+            {
+                "body": "{\"error\":{\"status\":\"PERMISSION_DENIED\",\"message\":\"denied for GoogleApiKey\"}}",
+                "status": 403
+            },
+            {
+                "body": "[{\"error\":{\"code\":400,\"message\":\"API key not valid. Please pass a valid API key.\",\"status\":\"INVALID_ARGUMENT\",\"details\":[{\"@type\":\"type.googleapis.com\\/google.rpc.ErrorInfo\",\"reason\":\"API_KEY_INVALID\",\"domain\":\"googleapis.com\",\"metadata\":{\"service\":\"routes.googleapis.com\"}},{\"@type\":\"type.googleapis.com\\/google.rpc.LocalizedMessage\",\"locale\":\"en-US\",\"message\":\"API key not valid. Please pass a valid API key.\"}]}}]",
+                "status": 400
+            },
+            {
+                "body": "{\"error_message\":\"The provided API key is invalid. \",\"results\":[],\"status\":\"REQUEST_DENIED\"}"
+            }
+        ],
+        "requests": [
+            {
+                "method": "POST",
+                "url": "https://places.googleapis.com/v1/places:searchText",
+                "headers": {
+                    "content-type": "application/json",
+                    "x-goog-api-key": "<KEY>",
+                    "x-goog-fieldmask": "places.id"
+                },
+                "body": "{\"textQuery\":\"test\"}"
+            },
+            {
+                "method": "POST",
+                "url": "https://routes.googleapis.com/distanceMatrix/v2:computeRouteMatrix",
+                "headers": {
+                    "content-type": "application/json",
+                    "x-goog-api-key": "<KEY>",
+                    "x-goog-fieldmask": "originIndex,destinationIndex,condition"
+                },
+                "body": "{\"origins\":[{\"waypoint\":{\"location\":{\"latLng\":{\"latitude\":0,\"longitude\":0}}}}],\"destinations\":[{\"waypoint\":{\"location\":{\"latLng\":{\"latitude\":0,\"longitude\":0}}}}],\"travelMode\":\"DRIVE\"}"
+            },
+            {
+                "method": "GET",
+                "url": "https://maps.googleapis.com/maps/api/geocode/json?address=Googleplex&key=<KEY>",
+                "headers": [],
+                "body": null
+            }
+        ],
+        "events": [],
+        "result": "[{\"api\":\"Places API (New)\",\"ok\":false,\"detail\":\"403 PERMISSION_DENIED denied for ********iKey\"},{\"api\":\"Routes API\",\"ok\":false,\"detail\":\"400 INVALID_ARGUMENT API key not valid. Please pass a valid API key.\"},{\"api\":\"Geocoding API\",\"ok\":false,\"detail\":\"200 REQUEST_DENIED The provided API key is invalid.\"}]"
+    },
+    {
+        "name": "check empty rejection",
+        "config": {},
+        "repeat": 1,
+        "call": {
+            "kind": "check"
+        },
+        "responses": [
+            {
+                "status": 500,
+                "body": ""
+            },
+            {
+                "status": 503,
+                "body": "down"
+            },
+            {
+                "body": "{\"status\":\"UNKNOWN_ERROR\"}"
+            }
+        ],
+        "requests": [
+            {
+                "method": "POST",
+                "url": "https://places.googleapis.com/v1/places:searchText",
+                "headers": {
+                    "content-type": "application/json",
+                    "x-goog-api-key": "<KEY>",
+                    "x-goog-fieldmask": "places.id"
+                },
+                "body": "{\"textQuery\":\"test\"}"
+            },
+            {
+                "method": "POST",
+                "url": "https://routes.googleapis.com/distanceMatrix/v2:computeRouteMatrix",
+                "headers": {
+                    "content-type": "application/json",
+                    "x-goog-api-key": "<KEY>",
+                    "x-goog-fieldmask": "originIndex,destinationIndex,condition"
+                },
+                "body": "{\"origins\":[{\"waypoint\":{\"location\":{\"latLng\":{\"latitude\":0,\"longitude\":0}}}}],\"destinations\":[{\"waypoint\":{\"location\":{\"latLng\":{\"latitude\":0,\"longitude\":0}}}}],\"travelMode\":\"DRIVE\"}"
+            },
+            {
+                "method": "GET",
+                "url": "https://maps.googleapis.com/maps/api/geocode/json?address=Googleplex&key=<KEY>",
+                "headers": [],
+                "body": null
+            }
+        ],
+        "events": [],
+        "result": "[{\"api\":\"Places API (New)\",\"ok\":false,\"detail\":\"500\"},{\"api\":\"Routes API\",\"ok\":false,\"detail\":\"503\"},{\"api\":\"Geocoding API\",\"ok\":false,\"detail\":\"200 UNKNOWN_ERROR\"}]"
+    },
+    {
+        "name": "missing key",
+        "config": {
+            "key": null
+        },
+        "repeat": 1,
+        "call": {
+            "kind": "text_search",
+            "text": "x"
+        },
+        "responses": [],
+        "requests": [],
+        "events": [],
+        "error": {
+            "message": "Google Places API key is missing. Set GOOGLE_PLACES_API_KEY in your environment.",
+            "code": 0,
+            "google_status": null,
+            "google_reason": null,
+            "google_error_message": null,
+            "rate_limited": false,
+            "denied": false,
+            "unreachable": false,
+            "invalid_request": false
+        }
+    }
+]

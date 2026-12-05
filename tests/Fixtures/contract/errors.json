@@ -1,0 +1,422 @@
+{
+    "messages": {
+        "missing_api_key": "Google Places API key is missing. Set GOOGLE_PLACES_API_KEY in your environment.",
+        "connection_failed": "Could not reach the Google Places API: cURL error 28: timed out for https://maps.test/geocode/json?key=********iKey",
+        "too_many_primary_types": "A maximum of 5 primary types may be requested.",
+        "too_many_region_codes": "A maximum of 15 region codes may be requested.",
+        "invalid_radius": "The search radius must be between 0 and 50000 meters.",
+        "session_finished": "This autocomplete session has already been closed by a details() call. Start a new session with GooglePlaces::session().",
+        "route_not_found": "No route exists between origin 0 and destination 1 (condition: ROUTE_NOT_FOUND).",
+        "route_not_found_unknown": "No route exists between origin 0 and destination 0 (condition: UNKNOWN).",
+        "rate_limit_exceeded": {
+            "message": "Google Places rate limit for the [geocoding] surface exceeded. Retry in 3 second(s).",
+            "code": 429,
+            "google_status": null,
+            "google_reason": null,
+            "google_error_message": null,
+            "rate_limited": true,
+            "denied": false,
+            "unreachable": false,
+            "invalid_request": false
+        }
+    },
+    "responses": [
+        {
+            "status": 403,
+            "body": "{\"error\":{\"status\":\"PERMISSION_DENIED\",\"message\":\"denied\"}}",
+            "error": {
+                "message": "Places API request failed. Response: {\"error\":{\"status\":\"PERMISSION_DENIED\",\"message\":\"denied\"}}",
+                "code": 403,
+                "google_status": "PERMISSION_DENIED",
+                "google_reason": null,
+                "google_error_message": "denied",
+                "rate_limited": false,
+                "denied": true,
+                "unreachable": false,
+                "invalid_request": false
+            }
+        },
+        {
+            "status": 200,
+            "body": "{\"status\":\"OVER_QUERY_LIMIT\",\"error_message\":\"slow down\"}",
+            "error": {
+                "message": "Places API request failed. Response: {\"status\":\"OVER_QUERY_LIMIT\",\"error_message\":\"slow down\"}",
+                "code": 200,
+                "google_status": "OVER_QUERY_LIMIT",
+                "google_reason": null,
+                "google_error_message": "slow down",
+                "rate_limited": true,
+                "denied": false,
+                "unreachable": false,
+                "invalid_request": false
+            }
+        },
+        {
+            "status": 400,
+            "body": "{\"error\":{\"status\":\"INVALID_ARGUMENT\"}}",
+            "error": {
+                "message": "Places API request failed. Response: {\"error\":{\"status\":\"INVALID_ARGUMENT\"}}",
+                "code": 400,
+                "google_status": "INVALID_ARGUMENT",
+                "google_reason": null,
+                "google_error_message": null,
+                "rate_limited": false,
+                "denied": false,
+                "unreachable": false,
+                "invalid_request": true
+            }
+        },
+        {
+            "status": 200,
+            "body": "{\"status\":\"INVALID_REQUEST\"}",
+            "error": {
+                "message": "Places API request failed. Response: {\"status\":\"INVALID_REQUEST\"}",
+                "code": 200,
+                "google_status": "INVALID_REQUEST",
+                "google_reason": null,
+                "google_error_message": null,
+                "rate_limited": false,
+                "denied": false,
+                "unreachable": false,
+                "invalid_request": true
+            }
+        },
+        {
+            "status": 200,
+            "body": "{\"status\":\"REQUEST_DENIED\"}",
+            "error": {
+                "message": "Places API request failed. Response: {\"status\":\"REQUEST_DENIED\"}",
+                "code": 200,
+                "google_status": "REQUEST_DENIED",
+                "google_reason": null,
+                "google_error_message": null,
+                "rate_limited": false,
+                "denied": true,
+                "unreachable": false,
+                "invalid_request": false
+            }
+        },
+        {
+            "status": 400,
+            "body": "{\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"API key not valid. Please pass a valid API key.\",\n    \"status\": \"INVALID_ARGUMENT\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\",\n        \"reason\": \"API_KEY_INVALID\",\n        \"domain\": \"googleapis.com\",\n        \"metadata\": {\n          \"service\": \"places.googleapis.com\"\n        }\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.LocalizedMessage\",\n        \"locale\": \"en-US\",\n        \"message\": \"API key not valid. Please pass a valid API key.\"\n      }\n    ]\n  }\n}\n",
+            "error": {
+                "message": "Places API request failed. Response: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"API key not valid. Please pass a valid API key.\",\n    \"status\": \"INVALID_ARGUMENT\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\",\n        \"reason\": \"API_KEY_INVALID\",\n        \"domain\": \"googleapis.com\",\n        \"metadata\": {\n          \"service\": \"places.googleapis.com\"\n        }\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.LocalizedMessage\",\n        \"locale\": \"en-US\",\n        \"message\": \"API key not valid. Please pass a valid API key.\"\n      }\n    ]\n  }\n}\n",
+                "code": 400,
+                "google_status": "INVALID_ARGUMENT",
+                "google_reason": "API_KEY_INVALID",
+                "google_error_message": "API key not valid. Please pass a valid API key.",
+                "rate_limited": false,
+                "denied": true,
+                "unreachable": false,
+                "invalid_request": false
+            }
+        },
+        {
+            "status": 403,
+            "body": "{\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Method doesn't allow unregistered callers (callers without established identity). Please use API Key or other form of API consumer identity to call this API.\",\n    \"status\": \"PERMISSION_DENIED\"\n  }\n}\n",
+            "error": {
+                "message": "Places API request failed. Response: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Method doesn't allow unregistered callers (callers without established identity). Please use API Key or other form of API consumer identity to call this API.\",\n    \"status\": \"PERMISSION_DENIED\"\n  }\n}\n",
+                "code": 403,
+                "google_status": "PERMISSION_DENIED",
+                "google_reason": null,
+                "google_error_message": "Method doesn't allow unregistered callers (callers without established identity). Please use API Key or other form of API consumer identity to call this API.",
+                "rate_limited": false,
+                "denied": true,
+                "unreachable": false,
+                "invalid_request": false
+            }
+        },
+        {
+            "status": 400,
+            "body": "[\n  {\n    \"error\": {\n      \"code\": 400,\n      \"message\": \"API key not valid. Please pass a valid API key.\",\n      \"status\": \"INVALID_ARGUMENT\",\n      \"details\": [\n        {\n          \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\",\n          \"reason\": \"API_KEY_INVALID\",\n          \"domain\": \"googleapis.com\",\n          \"metadata\": {\n            \"service\": \"routes.googleapis.com\"\n          }\n        },\n        {\n          \"@type\": \"type.googleapis.com/google.rpc.LocalizedMessage\",\n          \"locale\": \"en-US\",\n          \"message\": \"API key not valid. Please pass a valid API key.\"\n        }\n      ]\n    }\n  }\n]\n",
+            "error": {
+                "message": "Places API request failed. Response: [\n  {\n    \"error\": {\n      \"code\": 400,\n      \"message\": \"API key not valid. Please pass a valid API key.\",\n      \"status\": \"INVALID_ARGUMENT\",\n      \"details\": [\n        {\n          \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\",\n          \"reason\": \"API_KEY_INVALID\",\n          \"domain\": \"googleapis.com\",\n          \"metadata\": {\n            \"service\": \"routes.googleapis.com\"\n          }\n        },\n        {\n          \"@type\": \"type.googleapis.com/google.rpc.LocalizedMessage\",\n          \"locale\": \"en-US\",\n          \"message\": \"API key not valid. Please pass a valid API key.\"\n        }\n      ]\n    }\n  }\n]\n",
+                "code": 400,
+                "google_status": "INVALID_ARGUMENT",
+                "google_reason": "API_KEY_INVALID",
+                "google_error_message": "API key not valid. Please pass a valid API key.",
+                "rate_limited": false,
+                "denied": true,
+                "unreachable": false,
+                "invalid_request": false
+            }
+        },
+        {
+            "status": 200,
+            "body": "{\n  \"error_message\": \"The provided API key is invalid. \",\n  \"results\": [],\n  \"status\": \"REQUEST_DENIED\"\n}\n",
+            "error": {
+                "message": "Places API request failed. Response: {\n  \"error_message\": \"The provided API key is invalid. \",\n  \"results\": [],\n  \"status\": \"REQUEST_DENIED\"\n}\n",
+                "code": 200,
+                "google_status": "REQUEST_DENIED",
+                "google_reason": null,
+                "google_error_message": "The provided API key is invalid. ",
+                "rate_limited": false,
+                "denied": true,
+                "unreachable": false,
+                "invalid_request": false
+            }
+        },
+        {
+            "status": 429,
+            "body": "[{\"error\":{\"code\":429,\"message\":\"Quota exceeded.\",\"status\":\"RESOURCE_EXHAUSTED\"}}]",
+            "error": {
+                "message": "Places API request failed. Response: [{\"error\":{\"code\":429,\"message\":\"Quota exceeded.\",\"status\":\"RESOURCE_EXHAUSTED\"}}]",
+                "code": 429,
+                "google_status": "RESOURCE_EXHAUSTED",
+                "google_reason": null,
+                "google_error_message": "Quota exceeded.",
+                "rate_limited": true,
+                "denied": false,
+                "unreachable": false,
+                "invalid_request": false
+            }
+        },
+        {
+            "status": 403,
+            "body": "{\"error\":{\"status\":\"PERMISSION_DENIED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"BILLING_DISABLED\"}]}}",
+            "error": {
+                "message": "Places API request failed. Response: {\"error\":{\"status\":\"PERMISSION_DENIED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"BILLING_DISABLED\"}]}}",
+                "code": 403,
+                "google_status": "PERMISSION_DENIED",
+                "google_reason": "BILLING_DISABLED",
+                "google_error_message": null,
+                "rate_limited": false,
+                "denied": true,
+                "unreachable": false,
+                "invalid_request": false
+            }
+        },
+        {
+            "status": 400,
+            "body": "{\"error\":{\"status\":\"INVALID_ARGUMENT\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.BadRequest\"},{\"@type\":\"x.ErrorInfo\",\"reason\":5},{\"@type\":\"google.rpc.ErrorInfo\",\"reason\":\"API_KEY_EXPIRED\"}]}}",
+            "error": {
+                "message": "Places API request failed. Response: {\"error\":{\"status\":\"INVALID_ARGUMENT\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.BadRequest\"},{\"@type\":\"x.ErrorInfo\",\"reason\":5},{\"@type\":\"google.rpc.ErrorInfo\",\"reason\":\"API_KEY_EXPIRED\"}]}}",
+                "code": 400,
+                "google_status": "INVALID_ARGUMENT",
+                "google_reason": "API_KEY_EXPIRED",
+                "google_error_message": null,
+                "rate_limited": false,
+                "denied": true,
+                "unreachable": false,
+                "invalid_request": false
+            }
+        },
+        {
+            "status": 400,
+            "body": "{\"error\":{\"status\":\"INVALID_ARGUMENT\",\"details\":\"none\"}}",
+            "error": {
+                "message": "Places API request failed. Response: {\"error\":{\"status\":\"INVALID_ARGUMENT\",\"details\":\"none\"}}",
+                "code": 400,
+                "google_status": "INVALID_ARGUMENT",
+                "google_reason": null,
+                "google_error_message": null,
+                "rate_limited": false,
+                "denied": false,
+                "unreachable": false,
+                "invalid_request": true
+            }
+        },
+        {
+            "status": 500,
+            "body": "plain text <KEY>",
+            "error": {
+                "message": "Places API request failed. Response: plain text ********iKey",
+                "code": 500,
+                "google_status": null,
+                "google_reason": null,
+                "google_error_message": null,
+                "rate_limited": false,
+                "denied": false,
+                "unreachable": false,
+                "invalid_request": false
+            }
+        },
+        {
+            "status": 500,
+            "body": "[]",
+            "error": {
+                "message": "Places API request failed. Response: []",
+                "code": 500,
+                "google_status": null,
+                "google_reason": null,
+                "google_error_message": null,
+                "rate_limited": false,
+                "denied": false,
+                "unreachable": false,
+                "invalid_request": false
+            }
+        },
+        {
+            "status": 500,
+            "body": "[\"x\"]",
+            "error": {
+                "message": "Places API request failed. Response: [\"x\"]",
+                "code": 500,
+                "google_status": null,
+                "google_reason": null,
+                "google_error_message": null,
+                "rate_limited": false,
+                "denied": false,
+                "unreachable": false,
+                "invalid_request": false
+            }
+        },
+        {
+            "status": 500,
+            "body": "[{\"error\":\"flat\"}]",
+            "error": {
+                "message": "Places API request failed. Response: [{\"error\":\"flat\"}]",
+                "code": 500,
+                "google_status": null,
+                "google_reason": null,
+                "google_error_message": null,
+                "rate_limited": false,
+                "denied": false,
+                "unreachable": false,
+                "invalid_request": false
+            }
+        },
+        {
+            "status": 500,
+            "body": "{\"error\":{\"status\":5,\"message\":[\"x\"]},\"status\":\"OK\",\"error_message\":\"top\"}",
+            "error": {
+                "message": "Places API request failed. Response: {\"error\":{\"status\":5,\"message\":[\"x\"]},\"status\":\"OK\",\"error_message\":\"top\"}",
+                "code": 500,
+                "google_status": null,
+                "google_reason": null,
+                "google_error_message": null,
+                "rate_limited": false,
+                "denied": false,
+                "unreachable": false,
+                "invalid_request": false
+            }
+        },
+        {
+            "status": 500,
+            "body": "{\"status\":\"OK\",\"error_message\":\"top level\"}",
+            "error": {
+                "message": "Places API request failed. Response: {\"status\":\"OK\",\"error_message\":\"top level\"}",
+                "code": 500,
+                "google_status": "OK",
+                "google_reason": null,
+                "google_error_message": "top level",
+                "rate_limited": false,
+                "denied": false,
+                "unreachable": false,
+                "invalid_request": false
+            }
+        },
+        {
+            "status": 200,
+            "body": "\"just a string\"",
+            "error": {
+                "message": "Places API request failed. Response: \"just a string\"",
+                "code": 200,
+                "google_status": null,
+                "google_reason": null,
+                "google_error_message": null,
+                "rate_limited": false,
+                "denied": false,
+                "unreachable": false,
+                "invalid_request": false
+            }
+        },
+        {
+            "status": 200,
+            "body": "{\"error\":{\"message\":\"key=<KEY>&x=1\"}}",
+            "error": {
+                "message": "Places API request failed. Response: {\"error\":{\"message\":\"key=********iKey&x=1\"}}",
+                "code": 200,
+                "google_status": null,
+                "google_reason": null,
+                "google_error_message": "key=********iKey&x=1",
+                "rate_limited": false,
+                "denied": false,
+                "unreachable": false,
+                "invalid_request": false
+            }
+        }
+    ],
+    "redactions": [
+        {
+            "text": "raw AIza/Secret+Key=99, encoded AIza%2FSecret%2BKey%3D99 and AIza%2FSecret%2BKey%3D99",
+            "key": "AIza/Secret+Key=99",
+            "redacted": "raw **************y=99, encoded **************y=99 and **************y=99"
+        },
+        {
+            "text": "GET https://x.test/a?key=OtherKey12345&address=Main+St&token=tok_abcdefgh9&signature=s",
+            "key": "unused-key",
+            "redacted": "GET https://x.test/a?key=*********2345&address=Main+St&token=*********fgh9&signature=*"
+        },
+        {
+            "text": "for https://maps.test/geocode/json?key=GoogleApiKey&address=x",
+            "key": null,
+            "redacted": "for https://maps.test/geocode/json?key=********iKey&address=x"
+        },
+        {
+            "text": "for https://maps.test/geocode/json?key=********iKey&address=x",
+            "key": null,
+            "redacted": "for https://maps.test/geocode/json?key=********iKey&address=x"
+        },
+        {
+            "text": "a  b   c",
+            "key": "",
+            "redacted": "a  b   c"
+        },
+        {
+            "text": "a  b   c",
+            "key": "  ",
+            "redacted": "a**b** c"
+        },
+        {
+            "text": "?KEY=AbCdEfGhIjK&ApiKey=12345678901&API_KEY=x%20yz%2Fabcdef&access_token=tok\"quoted&client_secret=sec<ret>",
+            "key": null,
+            "redacted": "?KEY=*******hIjK&ApiKey=*******8901&API_KEY=*******cdef&access_token=***\"quoted&client_secret=***<ret>"
+        },
+        {
+            "text": "https://a.test/?q=1&apikey=%41%42cdefghij%2B#frag&key=k",
+            "key": null,
+            "redacted": "https://a.test/?q=1&apikey=*******hij+#frag&key=*"
+        },
+        {
+            "text": "nothing to hide",
+            "key": "GoogleApiKey",
+            "redacted": "nothing to hide"
+        },
+        {
+            "text": "x?token=abc def",
+            "key": null,
+            "redacted": "x?token=*** def"
+        }
+    ],
+    "masks": [
+        {
+            "secret": "sssssssssssss1234",
+            "mask": "*************1234"
+        },
+        {
+            "secret": "123456789",
+            "mask": "*****6789"
+        },
+        {
+            "secret": "12345678",
+            "mask": "********"
+        },
+        {
+            "secret": "",
+            "mask": ""
+        },
+        {
+            "secret": "a",
+            "mask": "*"
+        },
+        {
+            "secret": "ééééé",
+            "mask": "******éé"
+        },
+        {
+            "secret": "abcdefghij€",
+            "mask": "*********j€"
+        }
+    ]
+}

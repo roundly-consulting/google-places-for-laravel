@@ -1,0 +1,322 @@
+{
+    "place": [
+        {
+            "input": "{\"id\":\"place-1\",\"displayName\":{\"text\":\"Somewhere\"},\"formattedAddress\":\"123 Main St\",\"types\":[\"home\"],\"location\":{\"latitude\":1,\"longitude\":2},\"viewport\":{\"high\":{\"latitude\":3,\"longitude\":4},\"low\":{\"latitude\":5,\"longitude\":6}},\"regularOpeningHours\":{\"openNow\":true,\"periods\":[{\"open\":{\"day\":1,\"hour\":10,\"minute\":0},\"close\":{\"day\":1,\"hour\":17,\"minute\":30}}]},\"photos\":[{\"name\":\"places\\/place-1\\/photos\\/abc\"}],\"primaryType\":\"cafe\",\"addressComponents\":[{\"longText\":\"12\",\"shortText\":\"12\",\"types\":[\"street_number\"]},{\"longText\":\"Hlavn\\u00e1\",\"types\":[\"route\"]},{\"longText\":\"Ko\\u0161ice\",\"shortText\":\"KE\",\"types\":[\"locality\",\"political\"]},{\"longText\":\"Slovakia\",\"shortText\":\"SK\",\"types\":[\"country\",\"political\"]}]}",
+            "output": "{\"name\":\"Somewhere\",\"id\":\"place-1\",\"formattedAddress\":\"123 Main St\",\"types\":[\"home\"],\"geometry\":{\"location\":{\"latitude\":1,\"longitude\":2},\"viewportNorthEast\":{\"latitude\":3,\"longitude\":4},\"viewportSouthWest\":{\"latitude\":5,\"longitude\":6}},\"openingHours\":{\"isOpen\":true,\"periods\":[{\"day\":1,\"from\":\"1000\",\"to\":\"1730\",\"openHour\":10,\"openMinute\":0,\"closeHour\":17,\"closeMinute\":30}]},\"photos\":[\"places\\/place-1\\/photos\\/abc\"],\"raw\":{\"id\":\"place-1\",\"displayName\":{\"text\":\"Somewhere\"},\"formattedAddress\":\"123 Main St\",\"types\":[\"home\"],\"location\":{\"latitude\":1,\"longitude\":2},\"viewport\":{\"high\":{\"latitude\":3,\"longitude\":4},\"low\":{\"latitude\":5,\"longitude\":6}},\"regularOpeningHours\":{\"openNow\":true,\"periods\":[{\"open\":{\"day\":1,\"hour\":10,\"minute\":0},\"close\":{\"day\":1,\"hour\":17,\"minute\":30}}]},\"photos\":[{\"name\":\"places\\/place-1\\/photos\\/abc\"}],\"primaryType\":\"cafe\",\"addressComponents\":[{\"longText\":\"12\",\"shortText\":\"12\",\"types\":[\"street_number\"]},{\"longText\":\"Hlavn\\u00e1\",\"types\":[\"route\"]},{\"longText\":\"Ko\\u0161ice\",\"shortText\":\"KE\",\"types\":[\"locality\",\"political\"]},{\"longText\":\"Slovakia\",\"shortText\":\"SK\",\"types\":[\"country\",\"political\"]}]},\"addressComponents\":[{\"longName\":\"12\",\"shortName\":\"12\",\"types\":[\"street_number\"]},{\"longName\":\"Hlavn\\u00e1\",\"shortName\":\"Hlavn\\u00e1\",\"types\":[\"route\"]},{\"longName\":\"Ko\\u0161ice\",\"shortName\":\"KE\",\"types\":[\"locality\",\"political\"]},{\"longName\":\"Slovakia\",\"shortName\":\"SK\",\"types\":[\"country\",\"political\"]}]}"
+        },
+        {
+            "input": "{\"displayName\":{\"text\":\"Bare\"}}",
+            "output": "{\"name\":\"Bare\",\"id\":null,\"formattedAddress\":null,\"types\":[],\"geometry\":null,\"openingHours\":null,\"photos\":[],\"raw\":{\"displayName\":{\"text\":\"Bare\"}},\"addressComponents\":[]}"
+        },
+        {
+            "input": "{}",
+            "output": "{\"name\":\"\",\"id\":null,\"formattedAddress\":null,\"types\":[],\"geometry\":null,\"openingHours\":null,\"photos\":[],\"raw\":[],\"addressComponents\":[]}"
+        },
+        {
+            "input": "{\"id\":42,\"displayName\":{\"text\":7},\"formattedAddress\":true,\"types\":\"cafe\",\"primaryType\":\"bar\"}",
+            "output": "{\"name\":\"7\",\"id\":\"42\",\"formattedAddress\":\"1\",\"types\":[\"cafe\"],\"geometry\":null,\"openingHours\":null,\"photos\":[],\"raw\":{\"id\":42,\"displayName\":{\"text\":7},\"formattedAddress\":true,\"types\":\"cafe\",\"primaryType\":\"bar\"},\"addressComponents\":[]}"
+        },
+        {
+            "input": "{\"displayName\":\"flat\",\"types\":[1,2.5,true,false,null],\"primaryType\":\"\"}",
+            "output": "{\"name\":\"\",\"id\":null,\"formattedAddress\":null,\"types\":[\"1\",\"2.5\",\"1\",\"\",\"\"],\"geometry\":null,\"openingHours\":null,\"photos\":[],\"raw\":{\"displayName\":\"flat\",\"types\":[1,2.5,true,false,null],\"primaryType\":\"\"},\"addressComponents\":[]}"
+        },
+        {
+            "input": "{\"displayName\":{\"text\":null},\"id\":null,\"location\":null,\"regularOpeningHours\":null}",
+            "output": "{\"name\":\"\",\"id\":null,\"formattedAddress\":null,\"types\":[],\"geometry\":null,\"openingHours\":null,\"photos\":[],\"raw\":{\"displayName\":{\"text\":null},\"id\":null,\"location\":null,\"regularOpeningHours\":null},\"addressComponents\":[]}"
+        },
+        {
+            "input": "{\"location\":{\"latitude\":\"48.1\",\"longitude\":\"17.1abc\"}}",
+            "output": "{\"name\":\"\",\"id\":null,\"formattedAddress\":null,\"types\":[],\"geometry\":{\"location\":{\"latitude\":48.1,\"longitude\":17.1},\"viewportNorthEast\":{\"latitude\":48.1,\"longitude\":17.1},\"viewportSouthWest\":{\"latitude\":48.1,\"longitude\":17.1}},\"openingHours\":null,\"photos\":[],\"raw\":{\"location\":{\"latitude\":\"48.1\",\"longitude\":\"17.1abc\"}},\"addressComponents\":[]}"
+        },
+        {
+            "input": "{\"location\":{\"latitude\":1,\"longitude\":2},\"viewport\":{\"high\":{\"latitude\":3,\"longitude\":4}}}",
+            "output": "{\"name\":\"\",\"id\":null,\"formattedAddress\":null,\"types\":[],\"geometry\":{\"location\":{\"latitude\":1,\"longitude\":2},\"viewportNorthEast\":{\"latitude\":3,\"longitude\":4},\"viewportSouthWest\":{\"latitude\":1,\"longitude\":2}},\"openingHours\":null,\"photos\":[],\"raw\":{\"location\":{\"latitude\":1,\"longitude\":2},\"viewport\":{\"high\":{\"latitude\":3,\"longitude\":4}}},\"addressComponents\":[]}"
+        },
+        {
+            "input": "{\"location\":{\"latitude\":1}}",
+            "malformed": true
+        },
+        {
+            "input": "{\"location\":\"here\"}",
+            "malformed": true
+        },
+        {
+            "input": "{\"photos\":[\"places/x\"]}",
+            "malformed": true
+        },
+        {
+            "input": "{\"photos\":[{\"name\":123},{\"name\":\"places/p/photos/a\"}]}",
+            "output": "{\"name\":\"\",\"id\":null,\"formattedAddress\":null,\"types\":[],\"geometry\":null,\"openingHours\":null,\"photos\":[\"123\",\"places\\/p\\/photos\\/a\"],\"raw\":{\"photos\":[{\"name\":123},{\"name\":\"places\\/p\\/photos\\/a\"}]},\"addressComponents\":[]}"
+        },
+        {
+            "input": "{\"photos\":{\"first\":{\"name\":\"places/p/photos/a\"}}}",
+            "output": "{\"name\":\"\",\"id\":null,\"formattedAddress\":null,\"types\":[],\"geometry\":null,\"openingHours\":null,\"photos\":[\"places\\/p\\/photos\\/a\"],\"raw\":{\"photos\":{\"first\":{\"name\":\"places\\/p\\/photos\\/a\"}}},\"addressComponents\":[]}"
+        },
+        {
+            "input": "{\"types\":[[\"nested\"]]}",
+            "malformed": true
+        },
+        {
+            "input": "{\"addressComponents\":[{\"longText\":\"Main\"},{\"shortText\":\"S\"},{\"longText\":\"x\",\"shortText\":null,\"types\":\"route\"}]}",
+            "output": "{\"name\":\"\",\"id\":null,\"formattedAddress\":null,\"types\":[],\"geometry\":null,\"openingHours\":null,\"photos\":[],\"raw\":{\"addressComponents\":[{\"longText\":\"Main\"},{\"shortText\":\"S\"},{\"longText\":\"x\",\"shortText\":null,\"types\":\"route\"}]},\"addressComponents\":[{\"longName\":\"Main\",\"shortName\":\"Main\",\"types\":[]},{\"longName\":\"\",\"shortName\":\"S\",\"types\":[]},{\"longName\":\"x\",\"shortName\":\"x\",\"types\":[\"route\"]}]}"
+        },
+        {
+            "input": "{\"addressComponents\":\"none\"}",
+            "output": "{\"name\":\"\",\"id\":null,\"formattedAddress\":null,\"types\":[],\"geometry\":null,\"openingHours\":null,\"photos\":[],\"raw\":{\"addressComponents\":\"none\"},\"addressComponents\":[{\"longName\":\"\",\"shortName\":\"\",\"types\":[]}]}"
+        },
+        {
+            "input": "{\"regularOpeningHours\":{\"openNow\":\"yes\",\"periods\":[{\"open\":{\"day\":\"2\",\"hour\":\"8\",\"minute\":5.9},\"close\":{\"day\":2,\"hour\":22}},{\"open\":{}},\"junk\"]}}",
+            "output": "{\"name\":\"\",\"id\":null,\"formattedAddress\":null,\"types\":[],\"geometry\":null,\"openingHours\":{\"isOpen\":true,\"periods\":[{\"day\":2,\"from\":\"0805\",\"to\":\"2200\",\"openHour\":8,\"openMinute\":5,\"closeHour\":22,\"closeMinute\":0},{\"day\":0,\"from\":\"0000\",\"to\":\"0000\",\"openHour\":0,\"openMinute\":0,\"closeHour\":0,\"closeMinute\":0},{\"day\":0,\"from\":\"0000\",\"to\":\"0000\",\"openHour\":0,\"openMinute\":0,\"closeHour\":0,\"closeMinute\":0}]},\"photos\":[],\"raw\":{\"regularOpeningHours\":{\"openNow\":\"yes\",\"periods\":[{\"open\":{\"day\":\"2\",\"hour\":\"8\",\"minute\":5.9},\"close\":{\"day\":2,\"hour\":22}},{\"open\":[]},\"junk\"]}},\"addressComponents\":[]}"
+        },
+        {
+            "input": "{\"regularOpeningHours\":{\"openNow\":0,\"periods\":{\"a\":{\"open\":{\"day\":1,\"hour\":24,\"minute\":0}}}}}",
+            "output": "{\"name\":\"\",\"id\":null,\"formattedAddress\":null,\"types\":[],\"geometry\":null,\"openingHours\":{\"isOpen\":false,\"periods\":[{\"day\":1,\"from\":\"2400\",\"to\":\"0000\",\"openHour\":24,\"openMinute\":0,\"closeHour\":0,\"closeMinute\":0}]},\"photos\":[],\"raw\":{\"regularOpeningHours\":{\"openNow\":0,\"periods\":{\"a\":{\"open\":{\"day\":1,\"hour\":24,\"minute\":0}}}}},\"addressComponents\":[]}"
+        },
+        {
+            "input": "{\"regularOpeningHours\":[]}",
+            "output": "{\"name\":\"\",\"id\":null,\"formattedAddress\":null,\"types\":[],\"geometry\":null,\"openingHours\":{\"isOpen\":false,\"periods\":[]},\"photos\":[],\"raw\":{\"regularOpeningHours\":[]},\"addressComponents\":[]}"
+        }
+    ],
+    "geometry": [
+        {
+            "input": "{\"location\":{\"lat\":1,\"lng\":2},\"viewport\":{\"northeast\":{\"lat\":3,\"lng\":4},\"southwest\":{\"lat\":5,\"lng\":6}}}",
+            "output": "{\"location\":{\"latitude\":1,\"longitude\":2},\"viewportNorthEast\":{\"latitude\":3,\"longitude\":4},\"viewportSouthWest\":{\"latitude\":5,\"longitude\":6}}"
+        },
+        {
+            "input": "{\"location\":{\"lat\":\"1.5\",\"lng\":\"x\"},\"viewport\":{\"northeast\":{\"lat\":3,\"lng\":4},\"southwest\":{\"lat\":5,\"lng\":6}}}",
+            "output": "{\"location\":{\"latitude\":1.5,\"longitude\":0},\"viewportNorthEast\":{\"latitude\":3,\"longitude\":4},\"viewportSouthWest\":{\"latitude\":5,\"longitude\":6}}"
+        },
+        {
+            "input": "{\"location\":{\"lat\":1,\"lng\":2}}",
+            "malformed": true
+        },
+        {
+            "input": "{\"location\":{\"lat\":1,\"lng\":2},\"viewport\":{\"northeast\":{\"lat\":3},\"southwest\":{\"lat\":5,\"lng\":6}}}",
+            "malformed": true
+        }
+    ],
+    "prediction": [
+        {
+            "input": "{\"placeId\":\"p1\",\"text\":{\"text\":\"Café Roma\"},\"structuredFormat\":{\"mainText\":{\"text\":\"Café Roma\"},\"secondaryText\":{\"text\":\"Bratislava\"}},\"types\":[\"cafe\"]}",
+            "output": "{\"description\":\"Caf\\u00e9 Roma\",\"placeId\":\"p1\",\"types\":[\"cafe\"],\"mainText\":\"Caf\\u00e9 Roma\",\"secondaryText\":\"Bratislava\",\"raw\":{\"placeId\":\"p1\",\"text\":{\"text\":\"Caf\\u00e9 Roma\"},\"structuredFormat\":{\"mainText\":{\"text\":\"Caf\\u00e9 Roma\"},\"secondaryText\":{\"text\":\"Bratislava\"}},\"types\":[\"cafe\"]}}"
+        },
+        {
+            "input": "{\"placeId\":\"p2\",\"text\":{\"text\":\"Plain\"}}",
+            "output": "{\"description\":\"Plain\",\"placeId\":\"p2\",\"types\":[],\"mainText\":null,\"secondaryText\":null,\"raw\":{\"placeId\":\"p2\",\"text\":{\"text\":\"Plain\"}}}"
+        },
+        {
+            "input": "{}",
+            "output": "{\"description\":\"\",\"placeId\":\"\",\"types\":[],\"mainText\":null,\"secondaryText\":null,\"raw\":[]}"
+        },
+        {
+            "input": "{\"placeId\":5,\"text\":\"flat\",\"structuredFormat\":{\"mainText\":{\"text\":null},\"secondaryText\":{\"text\":false}},\"types\":\"cafe\"}",
+            "output": "{\"description\":\"\",\"placeId\":\"5\",\"types\":[\"cafe\"],\"mainText\":null,\"secondaryText\":\"\",\"raw\":{\"placeId\":5,\"text\":\"flat\",\"structuredFormat\":{\"mainText\":{\"text\":null},\"secondaryText\":{\"text\":false}},\"types\":\"cafe\"}}"
+        },
+        {
+            "input": "{\"text\":{\"text\":[\"x\"]}}",
+            "malformed": true
+        }
+    ],
+    "reverse_result": [
+        {
+            "input": "{\"formatted_address\":\"Hlavn\\u00e1 12, 040 01 Ko\\u0161ice, Slovakia\",\"place_id\":\"geo-1\",\"geometry\":{\"location\":{\"lat\":48.7208,\"lng\":21.2575},\"viewport\":{\"northeast\":{\"lat\":48.73,\"lng\":21.27},\"southwest\":{\"lat\":48.71,\"lng\":21.25}}},\"types\":[\"street_address\"],\"address_components\":[{\"long_name\":\"12\",\"short_name\":\"12\",\"types\":[\"street_number\"]},{\"long_name\":\"Hlavn\\u00e1\",\"short_name\":\"Hlavn\\u00e1\",\"types\":[\"route\"]},{\"long_name\":\"Ko\\u0161ice\",\"short_name\":\"KE\",\"types\":[\"locality\",\"political\"]},{\"long_name\":\"040 01\",\"short_name\":\"040 01\",\"types\":[\"postal_code\"]},{\"long_name\":\"Slovakia\",\"short_name\":\"SK\",\"types\":[\"country\",\"political\"]}]}",
+            "output": "{\"address\":\"Hlavn\\u00e1 12, 040 01 Ko\\u0161ice, Slovakia\",\"placeId\":\"geo-1\",\"geometry\":{\"location\":{\"latitude\":48.7208,\"longitude\":21.2575},\"viewportNorthEast\":{\"latitude\":48.73,\"longitude\":21.27},\"viewportSouthWest\":{\"latitude\":48.71,\"longitude\":21.25}},\"types\":[\"street_address\"],\"components\":[{\"longName\":\"12\",\"shortName\":\"12\",\"types\":[\"street_number\"]},{\"longName\":\"Hlavn\\u00e1\",\"shortName\":\"Hlavn\\u00e1\",\"types\":[\"route\"]},{\"longName\":\"Ko\\u0161ice\",\"shortName\":\"KE\",\"types\":[\"locality\",\"political\"]},{\"longName\":\"040 01\",\"shortName\":\"040 01\",\"types\":[\"postal_code\"]},{\"longName\":\"Slovakia\",\"shortName\":\"SK\",\"types\":[\"country\",\"political\"]}]}"
+        },
+        {
+            "input": "{\"formatted_address\":1,\"place_id\":true,\"geometry\":{\"location\":{\"lat\":1,\"lng\":2},\"viewport\":{\"northeast\":{\"lat\":3,\"lng\":4},\"southwest\":{\"lat\":5,\"lng\":6}}},\"types\":\"route\",\"address_components\":[]}",
+            "output": "{\"address\":\"1\",\"placeId\":\"1\",\"geometry\":{\"location\":{\"latitude\":1,\"longitude\":2},\"viewportNorthEast\":{\"latitude\":3,\"longitude\":4},\"viewportSouthWest\":{\"latitude\":5,\"longitude\":6}},\"types\":[\"route\"],\"components\":[]}"
+        },
+        {
+            "input": "{\"place_id\":\"x\",\"geometry\":{\"location\":{\"lat\":1,\"lng\":2},\"viewport\":{\"northeast\":{\"lat\":3,\"lng\":4},\"southwest\":{\"lat\":5,\"lng\":6}}},\"types\":[],\"address_components\":[]}",
+            "malformed": true
+        },
+        {
+            "input": "{\"formatted_address\":\"a\",\"place_id\":\"x\",\"geometry\":{\"location\":{\"lat\":1,\"lng\":2},\"viewport\":{\"northeast\":{\"lat\":3,\"lng\":4},\"southwest\":{\"lat\":5,\"lng\":6}}},\"types\":[],\"address_components\":[{\"long_name\":\"a\",\"short_name\":\"b\"}]}",
+            "malformed": true
+        }
+    ],
+    "distance": [
+        {
+            "input": "{\"distanceMeters\":10000,\"duration\":\"600s\"}",
+            "output": "{\"type\":\"bicycling\",\"humanReadableDistance\":\"10 km\",\"distanceInMeters\":10000,\"humanReadableDuration\":\"10m\",\"durationInSeconds\":600}"
+        },
+        {
+            "input": "{\"distanceMeters\":1450,\"duration\":\"59s\"}",
+            "output": "{\"type\":\"bicycling\",\"humanReadableDistance\":\"1.5 km\",\"distanceInMeters\":1450,\"humanReadableDuration\":\"59s\",\"durationInSeconds\":59}"
+        },
+        {
+            "input": "{}",
+            "output": "{\"type\":\"bicycling\",\"humanReadableDistance\":\"0 km\",\"distanceInMeters\":0,\"humanReadableDuration\":\"0s\",\"durationInSeconds\":0}"
+        },
+        {
+            "input": "{\"distanceMeters\":\"999\",\"duration\":\"3725.9s\"}",
+            "output": "{\"type\":\"bicycling\",\"humanReadableDistance\":\"1 km\",\"distanceInMeters\":999,\"humanReadableDuration\":\"1h 2m 5s\",\"durationInSeconds\":3725}"
+        },
+        {
+            "input": "{\"distanceMeters\":12.7,\"duration\":\"90061s\"}",
+            "output": "{\"type\":\"bicycling\",\"humanReadableDistance\":\"0 km\",\"distanceInMeters\":12,\"humanReadableDuration\":\"1d 1h 1m 1s\",\"durationInSeconds\":90061}"
+        },
+        {
+            "input": "{\"distanceMeters\":1,\"duration\":\"604800s\"}",
+            "output": "{\"type\":\"bicycling\",\"humanReadableDistance\":\"0 km\",\"distanceInMeters\":1,\"humanReadableDuration\":\"1w\",\"durationInSeconds\":604800}"
+        },
+        {
+            "input": "{\"distanceMeters\":1,\"duration\":\"2419200s\"}",
+            "output": "{\"type\":\"bicycling\",\"humanReadableDistance\":\"0 km\",\"distanceInMeters\":1,\"humanReadableDuration\":\"1mo\",\"durationInSeconds\":2419200}"
+        },
+        {
+            "input": "{\"distanceMeters\":1,\"duration\":\"31536000s\"}",
+            "output": "{\"type\":\"bicycling\",\"humanReadableDistance\":\"0 km\",\"distanceInMeters\":1,\"humanReadableDuration\":\"1yr 1mo 1d\",\"durationInSeconds\":31536000}"
+        },
+        {
+            "input": "{\"distanceMeters\":1,\"duration\":\"0s\"}",
+            "output": "{\"type\":\"bicycling\",\"humanReadableDistance\":\"0 km\",\"distanceInMeters\":1,\"humanReadableDuration\":\"0s\",\"durationInSeconds\":0}"
+        },
+        {
+            "input": "{\"distanceMeters\":1,\"duration\":\"abc\"}",
+            "output": "{\"type\":\"bicycling\",\"humanReadableDistance\":\"0 km\",\"distanceInMeters\":1,\"humanReadableDuration\":\"0s\",\"durationInSeconds\":0}"
+        },
+        {
+            "input": "{\"distanceMeters\":1,\"duration\":\"-5s\"}",
+            "output": "{\"type\":\"bicycling\",\"humanReadableDistance\":\"0 km\",\"distanceInMeters\":1,\"humanReadableDuration\":\"5s\",\"durationInSeconds\":-5}"
+        },
+        {
+            "input": "{\"distanceMeters\":1,\"duration\":\"1e3s\"}",
+            "output": "{\"type\":\"bicycling\",\"humanReadableDistance\":\"0 km\",\"distanceInMeters\":1,\"humanReadableDuration\":\"16m 40s\",\"durationInSeconds\":1000}"
+        },
+        {
+            "input": "{\"distanceMeters\":1,\"duration\":\"86399s\"}",
+            "output": "{\"type\":\"bicycling\",\"humanReadableDistance\":\"0 km\",\"distanceInMeters\":1,\"humanReadableDuration\":\"23h 59m 59s\",\"durationInSeconds\":86399}"
+        },
+        {
+            "input": "{\"distanceMeters\":999999999,\"duration\":\"1s\"}",
+            "output": "{\"type\":\"bicycling\",\"humanReadableDistance\":\"1000000 km\",\"distanceInMeters\":999999999,\"humanReadableDuration\":\"1s\",\"durationInSeconds\":1}"
+        },
+        {
+            "input": "{\"distanceMeters\":-1,\"duration\":\"61s\"}",
+            "output": "{\"type\":\"bicycling\",\"humanReadableDistance\":\"-0 km\",\"distanceInMeters\":-1,\"humanReadableDuration\":\"1m 1s\",\"durationInSeconds\":61}"
+        },
+        {
+            "input": "{\"distanceMeters\":true,\"duration\":5}",
+            "output": "{\"type\":\"bicycling\",\"humanReadableDistance\":\"0 km\",\"distanceInMeters\":1,\"humanReadableDuration\":\"5s\",\"durationInSeconds\":5}"
+        }
+    ],
+    "matrix_element": [
+        {
+            "input": "{\"originIndex\":1,\"destinationIndex\":0,\"distanceMeters\":20000,\"duration\":\"1200s\",\"condition\":\"ROUTE_EXISTS\"}",
+            "output": "{\"originIndex\":1,\"destinationIndex\":0,\"condition\":\"ROUTE_EXISTS\",\"distance\":{\"type\":\"driving\",\"humanReadableDistance\":\"20 km\",\"distanceInMeters\":20000,\"humanReadableDuration\":\"20m\",\"durationInSeconds\":1200},\"status\":null}"
+        },
+        {
+            "input": "{\"originIndex\":0,\"destinationIndex\":1,\"condition\":\"ROUTE_NOT_FOUND\",\"status\":{\"code\":5}}",
+            "output": "{\"originIndex\":0,\"destinationIndex\":1,\"condition\":\"ROUTE_NOT_FOUND\",\"distance\":null,\"status\":\"5\"}"
+        },
+        {
+            "input": "{\"originIndex\":\"2\",\"destinationIndex\":\"3\"}",
+            "output": "{\"originIndex\":2,\"destinationIndex\":3,\"condition\":\"ROUTE_NOT_FOUND\",\"distance\":null,\"status\":null}"
+        },
+        {
+            "input": "{\"condition\":7,\"status\":{\"code\":\"NOT_FOUND\",\"message\":\"x\"}}",
+            "output": "{\"originIndex\":0,\"destinationIndex\":0,\"condition\":\"ROUTE_NOT_FOUND\",\"distance\":null,\"status\":\"NOT_FOUND\"}"
+        },
+        {
+            "input": "{\"condition\":\"ROUTE_EXISTS\",\"status\":[]}",
+            "output": "{\"originIndex\":0,\"destinationIndex\":0,\"condition\":\"ROUTE_EXISTS\",\"distance\":{\"type\":\"driving\",\"humanReadableDistance\":\"0 km\",\"distanceInMeters\":0,\"humanReadableDuration\":\"0s\",\"durationInSeconds\":0},\"status\":null}"
+        }
+    ],
+    "matrix": [
+        {
+            "input": "[{\"originIndex\":1,\"destinationIndex\":1,\"condition\":\"ROUTE_EXISTS\",\"distanceMeters\":4,\"duration\":\"4s\"},{\"originIndex\":0,\"destinationIndex\":1,\"condition\":\"ROUTE_EXISTS\",\"distanceMeters\":2,\"duration\":\"2s\"},{\"originIndex\":1,\"destinationIndex\":0,\"condition\":\"ROUTE_NOT_FOUND\"},{\"destinationIndex\":0,\"condition\":\"ROUTE_EXISTS\",\"distanceMeters\":1,\"duration\":\"1s\"}]",
+            "output": "{\"elements\":[{\"originIndex\":0,\"destinationIndex\":0,\"condition\":\"ROUTE_EXISTS\",\"distance\":{\"type\":\"walking\",\"humanReadableDistance\":\"0 km\",\"distanceInMeters\":1,\"humanReadableDuration\":\"1s\",\"durationInSeconds\":1},\"status\":null},{\"originIndex\":0,\"destinationIndex\":1,\"condition\":\"ROUTE_EXISTS\",\"distance\":{\"type\":\"walking\",\"humanReadableDistance\":\"0 km\",\"distanceInMeters\":2,\"humanReadableDuration\":\"2s\",\"durationInSeconds\":2},\"status\":null},{\"originIndex\":1,\"destinationIndex\":0,\"condition\":\"ROUTE_NOT_FOUND\",\"distance\":null,\"status\":null},{\"originIndex\":1,\"destinationIndex\":1,\"condition\":\"ROUTE_EXISTS\",\"distance\":{\"type\":\"walking\",\"humanReadableDistance\":\"0 km\",\"distanceInMeters\":4,\"humanReadableDuration\":\"4s\",\"durationInSeconds\":4},\"status\":null}],\"originCount\":2,\"destinationCount\":2,\"type\":\"walking\"}"
+        },
+        {
+            "input": "[]",
+            "output": "{\"elements\":[],\"originCount\":2,\"destinationCount\":2,\"type\":\"walking\"}"
+        },
+        {
+            "input": "[\"junk\",5]",
+            "output": "{\"elements\":[{\"originIndex\":0,\"destinationIndex\":0,\"condition\":\"ROUTE_NOT_FOUND\",\"distance\":null,\"status\":null},{\"originIndex\":0,\"destinationIndex\":0,\"condition\":\"ROUTE_NOT_FOUND\",\"distance\":null,\"status\":null}],\"originCount\":2,\"destinationCount\":2,\"type\":\"walking\"}"
+        }
+    ],
+    "multiple_distances": [
+        {
+            "input": "[{\"distanceMeters\":10000,\"duration\":\"600s\"},{\"distanceMeters\":15000,\"duration\":\"900s\"}]",
+            "output": "{\"type\":\"transit\",\"distances\":[{\"type\":\"transit\",\"humanReadableDistance\":\"10 km\",\"distanceInMeters\":10000,\"humanReadableDuration\":\"10m\",\"durationInSeconds\":600},{\"type\":\"transit\",\"humanReadableDistance\":\"15 km\",\"distanceInMeters\":15000,\"humanReadableDuration\":\"15m\",\"durationInSeconds\":900}]}"
+        },
+        {
+            "input": "[]",
+            "output": "{\"type\":\"transit\",\"distances\":[]}"
+        }
+    ],
+    "period": [
+        {
+            "input": "{\"open\":{\"day\":2,\"hour\":8,\"minute\":5},\"close\":{\"day\":2,\"hour\":22,\"minute\":0}}",
+            "output": "{\"day\":2,\"from\":\"0805\",\"to\":\"2200\",\"openHour\":8,\"openMinute\":5,\"closeHour\":22,\"closeMinute\":0}"
+        },
+        {
+            "input": "{\"open\":{\"day\":0,\"hour\":0,\"minute\":0}}",
+            "output": "{\"day\":0,\"from\":\"0000\",\"to\":\"0000\",\"openHour\":0,\"openMinute\":0,\"closeHour\":0,\"closeMinute\":0}"
+        },
+        {
+            "input": "{\"open\":{\"day\":\"6\",\"hour\":\"23\",\"minute\":\"59.9\"},\"close\":\"x\"}",
+            "output": "{\"day\":6,\"from\":\"2359\",\"to\":\"0000\",\"openHour\":23,\"openMinute\":59,\"closeHour\":0,\"closeMinute\":0}"
+        },
+        {
+            "input": "{\"open\":{\"hour\":123,\"minute\":-1}}",
+            "output": "{\"day\":0,\"from\":\"123-1\",\"to\":\"0000\",\"openHour\":123,\"openMinute\":-1,\"closeHour\":0,\"closeMinute\":0}"
+        }
+    ],
+    "hours": [
+        {
+            "input": "{}",
+            "output": "{\"isOpen\":false,\"periods\":[]}"
+        },
+        {
+            "input": "{\"openNow\":true,\"periods\":[]}",
+            "output": "{\"isOpen\":true,\"periods\":[]}"
+        },
+        {
+            "input": "{\"openNow\":\"0\"}",
+            "output": "{\"isOpen\":false,\"periods\":[]}"
+        },
+        {
+            "input": "{\"openNow\":\"false\"}",
+            "output": "{\"isOpen\":true,\"periods\":[]}"
+        },
+        {
+            "input": "{\"openNow\":[],\"periods\":\"x\"}",
+            "output": "{\"isOpen\":false,\"periods\":[{\"day\":0,\"from\":\"0000\",\"to\":\"0000\",\"openHour\":0,\"openMinute\":0,\"closeHour\":0,\"closeMinute\":0}]}"
+        }
+    ],
+    "component": [
+        {
+            "input": "{\"long_name\":\"Main Street\",\"short_name\":\"Main St\",\"types\":[\"route\"]}",
+            "output": "{\"longName\":\"Main Street\",\"shortName\":\"Main St\",\"types\":[\"route\"]}"
+        },
+        {
+            "input": "{\"long_name\":5,\"short_name\":null,\"types\":\"route\"}",
+            "output": "{\"longName\":\"5\",\"shortName\":\"\",\"types\":[\"route\"]}"
+        },
+        {
+            "input": "{\"long_name\":\"a\",\"short_name\":\"b\"}",
+            "malformed": true
+        }
+    ],
+    "place_component": [
+        {
+            "input": "{\"longText\":\"Main\",\"shortText\":\"M\",\"types\":[\"route\"]}",
+            "output": "{\"longName\":\"Main\",\"shortName\":\"M\",\"types\":[\"route\"]}"
+        },
+        {
+            "input": "{\"longText\":\"Main\"}",
+            "output": "{\"longName\":\"Main\",\"shortName\":\"Main\",\"types\":[]}"
+        },
+        {
+            "input": "{}",
+            "output": "{\"longName\":\"\",\"shortName\":\"\",\"types\":[]}"
+        },
+        {
+            "input": "{\"longText\":1.5,\"shortText\":false,\"types\":[3]}",
+            "output": "{\"longName\":\"1.5\",\"shortName\":\"\",\"types\":[\"3\"]}"
+        }
+    ]
+}
