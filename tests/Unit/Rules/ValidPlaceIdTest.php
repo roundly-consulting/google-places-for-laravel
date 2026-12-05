@@ -32,6 +32,7 @@ it('fails an empty or malformed place id', function (mixed $value) {
     'symbols' => 'bad/id!',
     'not a string' => 12345,
     'array' => [[['x']]],
+    'trailing newline' => "ChIJabc123\n",
 ]);
 
 it('reports a helpful message', function () {

@@ -15,7 +15,7 @@ final class ValidPlaceId implements ValidationRule
 {
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {
-        if (! is_string($value) || preg_match('/^[A-Za-z0-9_-]{6,512}$/', $value) !== 1) {
+        if (! is_string($value) || preg_match('/\A[A-Za-z0-9_-]{6,512}\z/', $value) !== 1) {
             $fail(trans('google-places::validation.place_id'));
         }
     }

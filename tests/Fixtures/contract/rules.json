@@ -199,7 +199,9 @@
         },
         {
             "value": "\"abcdef\\n\"",
-            "errors": []
+            "errors": [
+                "The :attribute must be a valid Google Place ID."
+            ]
         },
         {
             "value": "\"ÄbcdefÖ\"",
