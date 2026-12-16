@@ -6,6 +6,8 @@ All notable changes to `google-places-for-laravel` are documented in this file. 
 
 ## Unreleased
 
+## 2.0.1 - 2026-12-16
+
 ### Fixed
 
 - `ValidPlaceId` no longer accepts a value with one trailing newline.
